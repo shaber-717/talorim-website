@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talorim Travel — Transportation &amp; Travel Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .btn{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-1px); background:var(--accent); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- DIVISION HERO ---------- */
+  .division-hero{
+    padding:76px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .division-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(30px, 3.6vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+    max-width:20ch;
+  }
+  .division-hero .lede{
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0 0 28px;
+  }
+  .division-hero .cta-row{ display:flex; gap:14px; }
+
+  /* ---------- OFFERINGS GRID ---------- */
+  .offerings{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .offerings-head{
+    max-width:56ch;
+    margin-bottom:40px;
+  }
+  .offerings-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0 0 10px;
+  }
+  .offerings-head p{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .offer-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .offer-card{
+    background:var(--panel);
+    padding:32px;
+  }
+  .offer-card .num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    letter-spacing:.08em;
+  }
+  .offer-card h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:19px;
+    margin:14px 0 10px;
+  }
+  .offer-card p{
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing{
+    padding:56px 0 80px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    max-width:36ch;
+  }
+
+  @media (max-width:860px){
+    .offer-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= DIVISION HERO ================= -->
+  <section class="division-hero">
+    <p class="eyebrow">Talorim Travel · A Talorim Company</p>
+    <h1>Transportation and travel, planned end to end.</h1>
+    <p class="lede">Talorim Travel covers transportation and travel solutions in Georgia — from inbound tours for visitors to the planning and booking of trips, with its own transportation network behind it.</p>
+    <div class="cta-row">
+      <a href="https://talorim.travel" class="btn btn-primary">Visit talorim.travel →</a>
+      <a href="/contact" class="btn btn-ghost">Talk to Us</a>
+    </div>
+  </section>
+
+  <!-- ================= OFFERINGS ================= -->
+  <section class="offerings">
+    <div class="offerings-head">
+      <h2>What Talorim Travel Provides</h2>
+      <p>Transportation and travel services covering both visitors and independent travel plans.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card">
+        <span class="num">01</span>
+        <h3>Transportation</h3>
+        <p>Transportation solutions across Georgia, backed by Talorim's own driver and courier network.</p>
+      </div>
+      <div class="offer-card">
+        <span class="num">02</span>
+        <h3>Inbound Tours</h3>
+        <p>Guided tours for visitors coming into Georgia, covering the country's key destinations and experiences.</p>
+      </div>
+      <div class="offer-card">
+        <span class="num">03</span>
+        <h3>Trip Planning &amp; Booking</h3>
+        <p>End-to-end planning and booking for trips, so travelers don't have to coordinate each piece themselves.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing">
+    <h2>Planning a trip, or need transportation in Georgia?</h2>
+    <div class="cta-row">
+      <a href="https://talorim.travel" class="btn btn-primary">Explore Talorim Travel</a>
+      <a href="/" class="btn btn-ghost">Back to Talorim</a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
+

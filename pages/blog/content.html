@@ -1,0 +1,46 @@
+<section class="section bg-light">
+
+  <div class="talorim-container">
+
+    <h1>News</h1>
+
+    <div class="blog-list">
+
+      {% set posts = frappe.get_all("Blog Post",
+        filters={"published": 1},
+        fields=["name", "title", "route", "published_on", "blog_image", "blog_intro"],
+        order_by="published_on desc",
+        limit=5) %}
+
+      {% for post in posts %}
+
+        <article class="news-item">
+
+         {% if post.blog_image %}
+            <div class="news-image">
+             <img src="{{ post.blog_image }}">
+            </div>
+         {% endif %}
+
+         <div class="news-text">
+
+            <h2>
+                <a href="/blog/{{ post.route }}">
+                 {{ post.title }}
+                </a>
+            </h2>
+
+            <p class="news-date">
+             {{ post.published_on }}
+            
+        </div>
+
+  </article>
+
+{% endfor %}
+
+    </div>
+
+  </div>
+
+</section>

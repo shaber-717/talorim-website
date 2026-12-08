@@ -1,0 +1,19 @@
+{
+  "content_type": "HTML",
+  "dynamic_route": 0,
+  "dynamic_template": 0,
+  "enable_comments": 0,
+  "full_width": 1,
+  "insert_style": 1,
+  "meta_description": "Meet the team leading Talorim Group — professionals experienced in business development, corporate management and international business.",
+  "meta_image": "/files/logo-web-transparent.png",
+  "meta_title": "Leadership Team | Talorim Group",
+  "name": "team",
+  "page_blocks": [],
+  "published": 1,
+  "route": "about/team",
+  "show_sidebar": 0,
+  "show_title": 0,
+  "text_align": "Left",
+  "title": "Leadership Team | Talorim Group"
+}

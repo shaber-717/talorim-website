@@ -1,0 +1,39 @@
+.contact-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 60px;
+
+  margin-top: 30px;
+
+}
+.contact-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: 1px solid #2b2f33;
+  color: #2b2f33;
+  text-decoration: none;
+}
+
+
+
+.contact-details p {
+
+  margin-bottom: 20px;
+
+}
+
+
+
+.contact-form {
+
+  background: #f4f3ef;
+
+  padding: 30px;
+
+  border: 1px solid #e2e0db;
+
+}

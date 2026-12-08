@@ -1,0 +1,21 @@
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+  margin-top: 40px;
+}
+
+.team-member {
+  max-width: 420px;
+}
+
+.team-photo img {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.team-role {
+  font-size: 14px;
+  color: #8a8f94;
+  margin-bottom: 10px;
+}

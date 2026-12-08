@@ -1,0 +1,2 @@
+# SEO: canonical + hreflang
+context.head_include = '<link rel="canonical" href="https://talorim.com/ka/blog/inside-talorim"><link rel="alternate" hreflang="en" href="https://talorim.com/blog/corporate-updates/inside-talorim"><link rel="alternate" hreflang="ka" href="https://talorim.com/ka/blog/inside-talorim"><link rel="alternate" hreflang="x-default" href="https://talorim.com/blog/corporate-updates/inside-talorim">'

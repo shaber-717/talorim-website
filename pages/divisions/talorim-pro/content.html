@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talorim PRO — Training &amp; Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .btn{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-1px); background:var(--accent); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- DIVISION HERO ---------- */
+  .division-hero{
+    padding:76px 0 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .division-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(30px, 3.6vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+    max-width:22ch;
+  }
+  .division-hero .lede{
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0 0 32px;
+  }
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:14px 20px;
+    border-radius:2px;
+  }
+  .status-dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    flex-shrink:0;
+  }
+  .status-badge .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .status-badge .value{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink);
+    font-weight:600;
+    margin-left:4px;
+  }
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap{
+    padding:64px 0 96px;
+  }
+  .roadmap-head{
+    max-width:60ch;
+    margin-bottom:44px;
+  }
+  .roadmap-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0 0 12px;
+  }
+  .roadmap-head p{
+    font-size:14px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  .course-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .course-row{
+    display:grid;
+    grid-template-columns:56px 1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .course-list .course-row:last-child{ border-bottom:1px solid var(--line); }
+  .course-row .index{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .course-row.launching .index{ color:var(--accent); font-weight:600; }
+  .course-row h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:17px;
+    margin:0;
+  }
+  .course-row .group-tag{
+    display:block;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .course-row .status{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    text-align:right;
+  }
+  .course-row.launching .status{ color:var(--accent); font-weight:600; }
+  .course-row:not(.launching) .status{ color:var(--ink-soft); }
+
+  @media (max-width:640px){
+    .course-row{
+      grid-template-columns:32px 1fr;
+      row-gap:6px;
+    }
+    .course-row .status{
+      grid-column:2;
+      text-align:left;
+    }
+  }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing{
+    padding:56px 0 80px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    max-width:36ch;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= DIVISION HERO ================= -->
+  <section class="division-hero">
+    <p class="eyebrow">Talorim PRO · A Talorim Company</p>
+    <h1>Training and coaching, built around the group's own fields.</h1>
+    <p class="lede">Talorim PRO delivers training and coaching across the fields the Talorim group already works in — starting with translation and interpretation, and expanding from there.</p>
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      <span class="label">First Course Live</span>
+      <span class="value">October 1, 2026</span>
+    </div>
+  </section>
+
+  <!-- ================= ROADMAP ================= -->
+  <section class="roadmap">
+    <div class="roadmap-head">
+      <h2>Training Roadmap</h2>
+      <p>The course list will grow gradually — here's the order it's launching in.</p>
+    </div>
+
+    <div class="course-list">
+      <div class="course-row launching">
+        <span class="index">01</span>
+        <div>
+          <h3>Translator/Interpreter Training — Tier 1</h3>
+          <span class="group-tag">Language &amp; Communication</span>
+        </div>
+        <span class="status">Launching Oct 1, 2026</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">02</span>
+        <div>
+          <h3>Translator/Interpreter Training — Tier 2</h3>
+          <span class="group-tag">Language &amp; Communication</span>
+        </div>
+        <span class="status">Coming Next</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">03</span>
+        <div>
+          <h3>Translator/Interpreter Training — Tier 3</h3>
+          <span class="group-tag">Language &amp; Communication</span>
+        </div>
+        <span class="status">Coming Next</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">04</span>
+        <div>
+          <h3>Administrative Assistant Training</h3>
+          <span class="group-tag">Administrative &amp; Support</span>
+        </div>
+        <span class="status">Coming Next</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">05</span>
+        <div>
+          <h3>Virtual Assistant Training</h3>
+          <span class="group-tag">Administrative &amp; Support</span>
+        </div>
+        <span class="status">Coming Next</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">06</span>
+        <div>
+          <h3>Real Estate Agent Ethics and Operations Training — Tier 1</h3>
+          <span class="group-tag">Real Estate</span>
+        </div>
+        <span class="status">Coming Next</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">07</span>
+        <div>
+          <h3>Real Estate Agent Full Featured Training</h3>
+          <span class="group-tag">Real Estate</span>
+        </div>
+        <span class="status">Coming Next</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing">
+    <h2>Want to be notified as new courses launch?</h2>
+    <div class="cta-row">
+      <a href="/contact" class="btn btn-primary">Get in Touch</a>
+      <a href="/" class="btn btn-ghost">Back to Talorim</a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

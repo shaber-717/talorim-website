@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talorim Finance — Coming Q4 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .btn{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-1px); background:var(--accent); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- DIVISION HERO ---------- */
+  .division-hero{
+    padding:76px 0 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .division-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(30px, 3.6vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+    max-width:20ch;
+  }
+  .division-hero .lede{
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0 0 32px;
+  }
+
+  /* ---------- STATUS BADGE ---------- */
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:14px 20px;
+    border-radius:2px;
+    margin-bottom:8px;
+  }
+  .status-dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    flex-shrink:0;
+  }
+  .status-badge .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .status-badge .value{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink);
+    font-weight:600;
+    margin-left:4px;
+  }
+
+  /* ---------- PLANNED OFFERINGS ---------- */
+  .offerings{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .offerings-head{
+    max-width:56ch;
+    margin-bottom:40px;
+  }
+  .offerings-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0 0 10px;
+  }
+  .offerings-head p{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .offer-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .offer-card{
+    background:var(--panel);
+    padding:36px;
+  }
+  .offer-card .num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    letter-spacing:.08em;
+  }
+  .offer-card h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:20px;
+    margin:14px 0 10px;
+  }
+  .offer-card p{
+    font-size:14px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .offer-card .planned-tag{
+    display:inline-block;
+    margin-top:14px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{
+    padding:56px 0 88px;
+  }
+  .timeline-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin:0 0 32px;
+  }
+  .timeline-track{
+    display:flex;
+    align-items:center;
+    gap:0;
+  }
+  .timeline-step{
+    flex:1;
+    text-align:center;
+    position:relative;
+  }
+  .timeline-step .dot{
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--line);
+    border:2px solid var(--line);
+    margin:0 auto 12px;
+  }
+  .timeline-step.active .dot{
+    background:var(--accent);
+    border-color:var(--accent);
+  }
+  .timeline-step .line{
+    position:absolute;
+    top:5px;
+    left:50%;
+    width:100%;
+    height:2px;
+    background:var(--line);
+    z-index:-1;
+  }
+  .timeline-step:last-child .line{ display:none; }
+  .timeline-step .step-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .timeline-step.active .step-label{ color:var(--ink); font-weight:600; }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing{
+    padding:56px 0 80px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    max-width:36ch;
+  }
+
+  @media (max-width:760px){
+    .offer-grid{ grid-template-columns:1fr; }
+    .timeline-track{ flex-direction:column; align-items:flex-start; gap:24px; }
+    .timeline-step .line{ display:none; }
+    .timeline-step{ text-align:left; display:flex; align-items:center; gap:12px; }
+    .timeline-step .dot{ margin:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= DIVISION HERO ================= -->
+  <section class="division-hero">
+    <p class="eyebrow">Talorim Finance · A Talorim Company</p>
+    <h1>Microfinance, lending, and payments — in development.</h1>
+    <p class="lede">Talorim Finance is being established to offer microfinancial support and lending, alongside development of a payments app. This division is not yet active — here's what's planned.</p>
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      <span class="label">Target Launch</span>
+      <span class="value">Q4 2027</span>
+    </div>
+  </section>
+
+  <!-- ================= PLANNED OFFERINGS ================= -->
+  <section class="offerings">
+    <div class="offerings-head">
+      <h2>What's Planned</h2>
+      <p>Two core areas Talorim Finance is being built around.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card">
+        <span class="num">01</span>
+        <h3>Microfinance &amp; Lending</h3>
+        <p>Microfinancial support and lending services, aimed at individuals and small businesses who need accessible financing.</p>
+        <span class="planned-tag">Planned — Q4 2027</span>
+      </div>
+      <div class="offer-card">
+        <span class="num">02</span>
+        <h3>Payments App</h3>
+        <p>A payments application in development, intended to support the financial activity across the rest of the Talorim group and beyond.</p>
+        <span class="planned-tag">In Development</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="timeline">
+    <div class="timeline-head">
+      <h2>Where Things Stand</h2>
+    </div>
+    <div class="timeline-track">
+      <div class="timeline-step active">
+        <div class="line"></div>
+        <div class="dot"></div>
+        <div class="step-label">In Development</div>
+      </div>
+      <div class="timeline-step">
+        <div class="line"></div>
+        <div class="dot"></div>
+        <div class="step-label">Structuring &amp; Licensing</div>
+      </div>
+      <div class="timeline-step">
+        <div class="line"></div>
+        <div class="dot"></div>
+        <div class="step-label">Q4 2027 Launch</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing">
+    <h2>Want to hear when Talorim Finance launches?</h2>
+    <div class="cta-row">
+      <a href="/contact" class="btn btn-primary">Get in Touch</a>
+      <a href="/" class="btn btn-ghost">Back to Talorim</a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

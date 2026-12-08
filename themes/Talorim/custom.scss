@@ -1,0 +1,634 @@
+/* =========================================
+   TALORIM HEADER - ERPNext 20
+========================================= */
+
+.ts-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+    background: #2b2f33;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.ts-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.ts-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 84px;
+}
+
+.ts-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.ts-logo img {
+    display: block;
+    height: 48px;
+    width: auto;
+}
+
+.ts-nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.ts-nav > ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+}
+
+.ts-nav li {
+    position: relative;
+}
+
+.ts-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all .3s ease;
+}
+
+.ts-nav a:hover {
+    color: #d4af37;
+}
+
+.ts-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 240px;
+    background: #ffffff;
+    padding: 12px 0;
+    border-radius: 10px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all .25s ease;
+}
+
+.ts-dropdown:hover .ts-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ts-dropdown-menu li {
+    display: block;
+    width: 100%;
+}
+/* Fix dropdown orientation */
+
+.ts-dropdown-menu {
+    display: block !important;
+}
+
+.ts-dropdown-menu li {
+    display: block !important;
+    width: 100%;
+}
+
+.ts-dropdown-menu ul {
+    display: block !important;
+}
+
+.ts-dropdown-menu a {
+    display: block;
+    width: 100%;
+}
+
+.ts-dropdown-menu a {
+    display: block;
+    padding: 12px 20px;
+    color: #0a1223;
+    font-size: 14px;
+}
+
+.ts-dropdown-menu a:hover {
+    background: #f5f7fa;
+    color: #0a1223;
+}
+
+.ts-lang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 24px;
+}
+
+.ts-lang a {
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ts-lang a:hover {
+    color: #d4af37;
+}
+
+.ts-lang span {
+    color: rgba(255,255,255,.3);
+}
+
+.ts-toggle {
+    display: none;
+}
+
+.ts-mobile {
+    display: none;
+}
+
+@media (max-width: 991px) {
+
+    .ts-nav {
+        display: none;
+    }
+
+    .ts-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .ts-toggle span {
+        width: 26px;
+        height: 2px;
+        background: #ffffff;
+        display: block;
+    }
+
+    .ts-mobile.open {
+        display: block;
+        background: #0a1223;
+    }
+
+    .ts-mobile ul {
+        list-style: none;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .ts-mobile a {
+        display: block;
+        padding: 12px 0;
+        color: #ffffff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .ts-logo img {
+        height: 42px;
+    }
+
+    .ts-header-inner {
+        min-height: 76px;
+    }
+}
+
+/* Base text */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #2b2f33;
+}
+h1 {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 22px;
+  color: #2b2f33;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  color: #2b2f33;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  color: #2b2f33;
+}
+p {
+  font-size: 17px;
+  color: #5a5f63;
+  margin-bottom: 16px;
+  max-width: 680px;
+}
+.section {
+  padding: 85px 0;
+}
+.section + .section {
+  border-top: 1px solid #ece9e2;
+}
+.talorim-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+a {
+  color: #2b2f33;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+.divisions-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 40px;
+
+  margin-top: 40px;
+
+}
+.division h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.division p {
+  font-size: 16px;
+  max-width: 320px;
+}
+.hero-section h1 {
+  font-size: 44px;
+  font-weight: 500;
+}
+
+.hero-section p {
+  font-size: 18px;
+}
+
+.talorim-footer {
+  background: #2b2f33;
+  color: #e9e6df;
+}
+
+/* Headings */
+.footer-col h4 {
+  color: #e9e6df;
+}
+
+/* Paragraphs */
+.footer-col p {
+  color: #cfcac1;
+}
+
+/* Links */
+.footer-col a {
+  color: #e9e6df;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  opacity: 0.7;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.footer-bottom p {
+  color: #cfcac1;
+}
+.footer-col a {
+  color: #e9e6df;
+}
+
+
+/* Footer grid */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 50px;
+  padding-bottom: 50px;
+}
+
+
+/* Footer columns */
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+/* Footer links */
+
+.footer-col a {
+  color: #e9e6df;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+}
+
+
+/* Footer bottom bar */
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding: 20px 0;
+}
+
+
+/* Responsive footer */
+
+@media (max-width: 900px) {
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+}
+
+/* ==== TALORIM NEWS / BLOG START ==== */
+
+/* ==========================================================
+   TALORIM NEWS / BLOG — aligned with site design system
+   Scope: native Blog pages only (/blog, /blog/<category>, posts)
+   ========================================================== */
+body[data-path^="blog"],
+body:has(.blog-list-content),
+body:has(.blog-container) {
+  --tb-ink: var(--ink, #14181F);
+  --tb-ink-soft: var(--ink-soft, #4B5563);
+  --tb-paper: var(--paper, #F6F5F1);
+  --tb-panel: var(--panel, #FFFFFF);
+  --tb-line: var(--line, #DAD7CE);
+  --tb-accent: var(--accent, #454B57);
+  --tb-display: 'Newsreader', Georgia, serif;
+  --tb-body: 'Inter', -apple-system, sans-serif;
+  --tb-mono: 'JetBrains Mono', monospace;
+
+  background: var(--tb-paper) !important;
+  color: var(--tb-ink);
+  font-family: var(--tb-body);
+  -webkit-font-smoothing: antialiased;
+
+  .sidebar-column, .web-sidebar { display: none !important; }
+  .sidebar-column + div, .sidebar-column ~ .col-sm-10, .sidebar-column ~ [class*="col-"] {
+    flex: 0 0 100% !important; max-width: 100% !important;
+  }
+
+  .page-breadcrumbs:empty, .page-header-wrapper, .page-footer:empty { display: none; }
+
+  main.container {
+    max-width: 1180px !important;
+    padding: 0 32px !important;
+    margin: 0 auto;
+  }
+  .page-content-wrapper { margin-top: 0 !important; }
+  .page_content { padding: 0 0 96px; }
+
+  .page-content-wrapper a { color: var(--tb-ink); }
+  .page-content-wrapper a:hover { color: var(--tb-accent); text-decoration: none; }
+
+  .page_content > .row.py-8 {
+    margin: 0;
+    padding: 64px 0 40px !important;
+    border-bottom: 1px solid var(--tb-line);
+    align-items: flex-end;
+    .col-md-8 { padding: 0; flex: 0 0 100%; max-width: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  }
+  .hero {
+    padding: 0; background: none; margin: 0;
+    .hero-content { margin: 0 !important; padding: 0 !important; }
+    .hero-content::before {
+      content: "Talorim Group — Newsroom";
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--tb-mono); font-size: 12px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--tb-accent); margin: 0 0 18px;
+    }
+    h1 {
+      font-family: var(--tb-display); font-weight: 500;
+      font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; letter-spacing: -0.01em;
+      color: var(--tb-ink); margin: 0 0 16px;
+    }
+    p {
+      font-size: 16px; line-height: 1.7; color: var(--tb-ink-soft);
+      max-width: 56ch; margin: 0;
+    }
+    p:empty { display: none; }
+  }
+
+  #category-select, .custom-select {
+    font-family: var(--tb-mono); font-size: 12px; letter-spacing: .06em;
+    color: var(--tb-ink); background-color: var(--tb-panel);
+    border: 1px solid var(--tb-line); border-radius: 2px;
+    height: 42px; padding: 0 36px 0 14px; min-width: 230px; box-shadow: none;
+    &:focus { border-color: var(--tb-ink); box-shadow: none; }
+  }
+
+  .blog-list-content { padding-top: 48px; }
+  .blog-list.row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px; margin: 0;
+  }
+  .blog-card {
+    max-width: 100% !important; flex: none !important; padding: 0 !important; margin: 0 !important;
+    .card {
+      background: var(--tb-panel); border: 1px solid var(--tb-line);
+      border-radius: 0; box-shadow: none; overflow: hidden;
+      transition: border-color .15s ease, transform .15s ease;
+      &:hover { border-color: var(--tb-ink); transform: translateY(-2px); }
+    }
+    .card-img-top, .card-img-top img {
+      border-radius: 0; aspect-ratio: 1.91 / 1; height: auto; width: 100%; object-fit: cover;
+    }
+    .card-img-top { border-bottom: 1px solid var(--tb-line); }
+    .default-cover {
+      background: var(--tb-ink); height: 100%; min-height: 0; aspect-ratio: 1.91 / 1;
+      display: flex; align-items: flex-end; padding: 22px 26px; border-radius: 0;
+      position: relative;
+      background-image: radial-gradient(circle at 78% 30%, rgba(69, 75, 87,.28) 0 1px, transparent 1px 100%), linear-gradient(135deg, #14181F 0%, #2b2f33 100%);
+      span { display: none; }
+      &::before {
+        content: "T"; position: absolute; top: 22px; right: 26px;
+        width: 34px; height: 34px; border: 1px solid var(--tb-accent); border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--tb-display); font-size: 15px; color: var(--tb-accent);
+      }
+      &::after {
+        content: "Talorim News"; font-family: var(--tb-mono); font-size: 11px;
+        letter-spacing: .14em; text-transform: uppercase; color: rgba(246,245,241,.7);
+      }
+    }
+    .card-body { padding: 26px; display: flex; flex-direction: column; }
+    .text-uppercase.small {
+      font-family: var(--tb-mono); font-size: 10.5px; letter-spacing: .1em;
+      color: var(--tb-accent) !important;
+    }
+    h5 {
+      font-family: var(--tb-display); font-weight: 500; font-size: 19px; line-height: 1.3;
+      color: var(--tb-ink); margin: 10px 0 8px !important;
+    }
+    .post-description {
+      font-size: 13px; line-height: 1.6; color: var(--tb-ink-soft) !important; margin: 0;
+    }
+    .blog-card-footer {
+      margin-top: auto; padding-top: 18px; border-top: 1px solid var(--tb-line);
+      display: flex; align-items: center; gap: 0;
+      .avatar { display: none; }
+      .text-muted, .text-muted * {
+        font-family: var(--tb-mono); font-size: 10.5px; letter-spacing: .06em;
+        color: var(--tb-ink-soft) !important; margin: 0;
+      }
+    }
+  }
+  .card-body > div:first-child { margin-bottom: 18px; }
+
+  .btn-more {
+    display: block; margin: 40px auto 0;
+    font-family: var(--tb-body); font-size: 14px; font-weight: 600;
+    padding: 13px 22px; border-radius: 2px;
+    background: transparent; border: 1px solid var(--tb-line); color: var(--tb-ink);
+    &:hover { border-color: var(--tb-ink); background: transparent; }
+  }
+  .btn-more.hidden { display: none; }
+  .no-result, .blog-list-content .text-muted.text-center {
+    font-family: var(--tb-mono); font-size: 12px; letter-spacing: .06em; color: var(--tb-ink-soft);
+    padding: 48px 0;
+  }
+
+  .blog-container {
+    max-width: 760px; margin: 0 auto; padding: 64px 0 0;
+  }
+  .blog-header {
+    > div:first-child {
+      font-family: var(--tb-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+      margin-bottom: 22px;
+      a { color: var(--tb-accent); text-decoration: none; }
+      .text-muted { color: var(--tb-line) !important; }
+    }
+    .blog-title {
+      font-family: var(--tb-display); font-weight: 500;
+      font-size: clamp(30px, 4vw, 46px); line-height: 1.12; letter-spacing: -0.01em;
+      color: var(--tb-ink); margin: 0 0 18px;
+    }
+    .blog-intro {
+      font-size: 18px; line-height: 1.65; color: var(--tb-ink-soft); margin: 0 0 22px;
+    }
+    > .text-muted {
+      font-family: var(--tb-mono); font-size: 11px; letter-spacing: .08em;
+      color: var(--tb-ink-soft) !important;
+    }
+  }
+  .blog-content hr.my-5, .blog-container > hr { border-top: 1px solid var(--tb-line); opacity: 1; }
+  .blog-content img { max-width: 100%; height: auto; border: 1px solid var(--tb-line); margin: 12px 0; }
+
+  .from-markdown, .ql-editor.read-mode {
+    font-family: var(--tb-body); font-size: 16.5px; line-height: 1.8; color: var(--tb-ink);
+    padding: 0;
+    p { margin: 0 0 1.25em; }
+    h1, h2, h3, h4 {
+      font-family: var(--tb-display); font-weight: 500; color: var(--tb-ink);
+      line-height: 1.25; margin: 1.8em 0 .6em;
+    }
+    h2 { font-size: 28px; } h3 { font-size: 22px; } h4 { font-size: 18px; }
+    a { color: var(--tb-accent); text-decoration: underline; text-underline-offset: 3px; }
+    blockquote {
+      border-left: 2px solid var(--tb-accent); margin: 1.6em 0; padding: 4px 0 4px 22px;
+      font-family: var(--tb-display); font-size: 21px; line-height: 1.5; color: var(--tb-ink);
+    }
+    ul, ol { padding-left: 1.3em; margin: 0 0 1.25em; }
+    li { margin-bottom: .4em; }
+    li::marker { color: var(--tb-accent); }
+    code { font-family: var(--tb-mono); font-size: .9em; background: var(--tb-panel); border: 1px solid var(--tb-line); padding: 1px 5px; color: var(--tb-ink); }
+  }
+
+  .blog-footer {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    margin-top: 48px; padding: 22px 0; border-top: 1px solid var(--tb-line); border-bottom: 1px solid var(--tb-line);
+    .blog-feedback { display: none !important; }
+    > div:last-child, time {
+      font-family: var(--tb-mono); font-size: 11px; letter-spacing: .08em; color: var(--tb-ink-soft);
+    }
+    > div:nth-child(2) {
+      display: flex; align-items: center; gap: 18px;
+      &::before {
+        content: "Share"; font-family: var(--tb-mono); font-size: 11px; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--tb-accent);
+      }
+    }
+    a.fa {
+      font-family: var(--tb-mono) !important; font-size: 12px; letter-spacing: .06em;
+      color: var(--tb-ink) !important; margin: 0 !important; text-decoration: none;
+      border-bottom: 1px solid var(--tb-line); padding-bottom: 2px;
+      &:hover { border-color: var(--tb-ink); }
+      &::before { font-family: var(--tb-mono) !important; }
+    }
+    a.fa-linkedin::before { content: "LinkedIn"; }
+    a.fa-facebook::before { content: "Facebook"; }
+    a.fa-twitter::before { content: "X"; }
+    a.fa-envelope::before { content: "Email"; }
+  }
+  .blog-container > hr.mt-2 { display: none; }
+
+  .blog-container > .media {
+    margin-top: 32px; align-items: center;
+    .avatar-frame {
+      background: var(--tb-ink) !important; color: var(--tb-paper) !important;
+      font-family: var(--tb-display); border-radius: 50%;
+    }
+    h5 { font-family: var(--tb-display); font-weight: 500; font-size: 17px; margin: 0; color: var(--tb-ink); }
+    p, .text-muted { font-size: 13px; color: var(--tb-ink-soft) !important; }
+  }
+
+  .blog-comments, .comment-view, #comment-form, .blog-feedback { display: none !important; }
+
+  .blog-container .cta, .blog-cta, [class*="cta-block"] {
+    background: var(--tb-ink); color: var(--tb-paper); border-radius: 0; padding: 32px; margin-top: 48px;
+    h3, h4 { font-family: var(--tb-display); font-weight: 500; color: var(--tb-paper); }
+    .btn, a.btn { background: var(--tb-paper); color: var(--tb-ink); border-radius: 2px; font-weight: 600; border: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .blog-list.row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    main.container { padding: 0 20px !important; }
+    .page_content > .row.py-8 { padding: 48px 0 32px !important; }
+    .blog-list.row { grid-template-columns: 1fr; }
+    #category-select { width: 100%; }
+    .blog-container { padding-top: 40px; }
+  }
+}
+
+/* ==== TALORIM NEWS / BLOG END ==== */

@@ -1,0 +1,838 @@
+
+<style>
+.h1-ka{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.08;letter-spacing:-0.01em;margin:0 0 22px;}
+.h1-ka em{font-style:italic;color:var(--accent);}
+#lang-ka:checked ~ .wrap p.h1-ka{display:block;}
+</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talorim — Hero &amp; Divisions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     TOKENS — placeholder palette. Swap these five hex values for
+     your real logo colors and the whole page updates.
+     ============================================================ */
+  :root{
+    --ink:        #14181F;   /* primary text / center node */
+    --ink-soft:   #4B5563;   /* secondary text */
+    --paper:      #F6F5F1;   /* page background */
+    --panel:      #FFFFFF;   /* card background */
+    --line:       #DAD7CE;   /* hairlines, orbit rings */
+    --accent:     #454B57;   /* brass/amber — swap for brand accent */
+    --accent-ink: #FFFFFF;   /* text on accent */
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+
+  /* Bilingual content — base state (Georgian hidden by default).
+     The actual EN/KA toggle logic lives in talorim-header.html's
+     <style> block, since it owns the radio inputs. This rule alone
+     just keeps this file safe to preview standalone, before the
+     header is assembled onto the same page. */
+  .lang-ka{ display:none; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--ink);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .header-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:var(--paper);
+    flex-shrink:0;
+  }
+  /* Swap this for your actual logo image, e.g.:
+     <img src="/files/logo-web-transparent.png" alt="Talorim" class="brand-mark">
+     Keep the height around 30-34px to match this text wordmark's visual weight. */
+  .brand-mark{
+    width:30px; height:30px;
+    border:1.5px solid var(--accent);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+  }
+  .brand-name{
+    font-family:var(--display);
+    font-size:20px;
+    font-weight:500;
+    letter-spacing:.01em;
+  }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav-links a{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:rgba(246,245,241,.72);
+    text-decoration:none;
+    white-space:nowrap;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-links a.active{ color:var(--accent); }
+
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    flex-shrink:0;
+  }
+  .lang-switch{
+    display:flex;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:rgba(246,245,241,.5);
+  }
+  .lang-switch a{
+    color:inherit;
+    text-decoration:none;
+  }
+  .lang-switch a.active{ color:var(--paper); }
+
+  .header-cta{
+    font-family:var(--body);
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--paper);
+    padding:9px 18px;
+    border-radius:2px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .header-cta:hover{ background:var(--accent); color:var(--accent-ink); }
+
+  /* Mobile toggle — CSS-only (checkbox hack), no JS required so it
+     can't silently break if the platform strips <script> tags. */
+  .nav-toggle-input{ display:none; }
+  .nav-toggle-label{
+    display:none;
+    width:22px; height:16px;
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .nav-toggle-label span,
+  .nav-toggle-label span::before,
+  .nav-toggle-label span::after{
+    position:absolute;
+    left:0;
+    width:100%; height:2px;
+    background:var(--paper);
+    content:"";
+  }
+  .nav-toggle-label span{ top:7px; }
+  .nav-toggle-label span::before{ top:-7px; }
+  .nav-toggle-label span::after{ top:7px; }
+
+  @media (max-width:900px){
+    .nav-links{
+      position:absolute;
+      top:72px; left:0; right:0;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      background:var(--ink);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .25s ease;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-links a{
+      padding:16px 32px;
+      width:100%;
+      border-top:1px solid rgba(255,255,255,.06);
+      font-size:13px;
+    }
+    .nav-toggle-input:checked ~ .header-inner .nav-links{
+      max-height:400px;
+    }
+    .nav-toggle-label{ display:block; }
+    .lang-switch{ display:none; }
+  }
+  .hero{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+    padding:96px 0 80px;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--accent);
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(34px, 4.2vw, 54px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin:0 0 22px;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--accent);
+  }
+  .lede{
+    font-size:17px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin:0 0 32px;
+  }
+  .cta-row{ display:flex; gap:14px; }
+  .btn{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-1px); background:var(--accent); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- ORBIT DIAGRAM ---------- */
+  .orbit-stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .orbit-ring{
+    position:absolute;
+    inset:0;
+    border:1px solid var(--line);
+    border-radius:50%;
+  }
+  .orbit-ring.inner{ inset:22%; opacity:.6; }
+
+  .center-node{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:118px; height:118px;
+    border-radius:50%;
+    background:var(--ink);
+    color:var(--paper);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    z-index:3;
+    box-shadow:0 12px 32px -8px rgba(20,24,31,.35);
+  }
+  .center-node .name{
+    font-family:var(--display);
+    font-size:16px;
+    font-weight:500;
+  }
+  .center-node .tag{
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.1em;
+    opacity:.65;
+    margin-top:3px;
+  }
+
+  .node{
+    position:absolute;
+    width:96px;
+    text-align:center;
+    transform:translate(-50%,-50%);
+    z-index:2;
+  }
+  /* Fixed pentagon positions (72° apart) — pure CSS, no JS required.
+     This is deliberate: many CMS/website builders strip <script> tags
+     from pasted HTML for security, so the diagram must not depend on
+     JavaScript to lay itself out correctly. */
+  .node-services{ left:8%;     top:50%; }
+  .node-property{ left:37.02%; top:10.06%; }
+  .node-travel  { left:83.98%; top:25.3%; }
+  .node-finance { left:83.98%; top:74.7%; }
+  .node-pro     { left:37.02%; top:89.94%; }
+  .node-dot{
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--panel);
+    border:2px solid var(--accent);
+    margin:0 auto 8px;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .node-label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .node:hover .node-dot,
+  .node:focus-visible .node-dot{
+    background:var(--accent);
+    transform:scale(1.15);
+  }
+  .node:hover .node-label,
+  .node:focus-visible .node-label{ color:var(--ink); }
+
+  .node-tip{
+    position:absolute;
+    bottom:calc(100% + 10px);
+    left:50%;
+    transform:translateX(-50%) translateY(4px);
+    width:190px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:12px 14px;
+    border-radius:3px;
+    font-size:12px;
+    line-height:1.5;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .15s ease, transform .15s ease;
+    text-align:left;
+  }
+  .node-tip .tip-title{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.08em;
+    color:var(--accent);
+    display:block;
+    margin-bottom:4px;
+  }
+  .node:hover .node-tip,
+  .node:focus-visible .node-tip,
+  .node.is-active .node-tip{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+  .node:focus-visible{ outline:none; }
+  .node:focus-visible .node-dot{ outline:2px solid var(--accent); outline-offset:3px; }
+  .node.is-active .node-dot{ background:var(--accent); transform:scale(1.15); }
+  .node.is-active .node-label{ color:var(--ink); }
+
+  /* Larger invisible tap target — 14px dot is too small to reliably hit on touch */
+  .node::before{
+    content:"";
+    position:absolute;
+    top:-14px; left:50%;
+    transform:translateX(-50%);
+    width:44px; height:44px;
+  }
+
+  .connector{
+    position:absolute;
+    background:var(--line);
+    height:1px;
+    transform-origin:0 0;
+    z-index:1;
+  }
+
+  /* ---------- WHAT TALORIM DOES DIRECTLY ---------- */
+  .direct{
+    padding:56px 0 64px;
+    border-top:1px solid var(--line);
+  }
+  .direct-teaser{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+  .direct-teaser h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:24px;
+    margin:0 0 12px;
+  }
+  .direct-teaser .lede{
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:52ch;
+    margin:0 0 16px;
+  }
+  .direct-tags{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .direct-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.04em;
+    color:var(--ink);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:2px;
+  }
+  .direct-link{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.04em;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+    flex-shrink:0;
+    margin-top:6px;
+  }
+  .direct-link:hover{ border-color:var(--ink); color:var(--accent); }
+
+  /* ---------- WHY THE GROUP MODEL ---------- */
+  .model{
+    padding:70px 0 96px;
+    border-top:1px solid var(--line);
+  }
+  .model-head{
+    max-width:56ch;
+    margin-bottom:44px;
+  }
+  .model-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0 0 12px;
+  }
+  .model-head p{
+    font-size:15px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .pillars{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:36px;
+  }
+  .pillar{
+    padding-top:20px;
+    border-top:2px solid var(--ink);
+  }
+  .pillar .num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    letter-spacing:.08em;
+  }
+  .pillar h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:18px;
+    margin:12px 0 10px;
+  }
+  .pillar p{
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ---------- NEWS ---------- */
+  .news{
+    padding:70px 0 96px;
+    border-top:1px solid var(--line);
+  }
+  .news-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:36px;
+  }
+  .news-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0;
+  }
+  .news-head a{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.06em;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .news-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+  }
+  .news-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:26px;
+  }
+  .news-card .date{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+  }
+  .news-card h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:17px;
+    margin:10px 0 8px;
+  }
+  .news-card p{
+    font-size:13px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  .news-card-link{ display:block; text-decoration:none; color:inherit; transition:border-color .15s ease, transform .15s ease; }
+  .news-card-link:hover{ border-color:var(--ink); transform:translateY(-2px); color:inherit; text-decoration:none; }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing{
+    padding:64px 0;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:23px;
+    margin:0;
+    max-width:34ch;
+  }
+  .closing .cta-row{ margin:0; }
+
+  @media (max-width:860px){
+    .hero{ grid-template-columns:1fr; padding:56px 0 40px; text-align:left; }
+    .orbit-stage{ margin-top:8px; }
+    .pillars{ grid-template-columns:1fr; gap:28px; }
+    .news-grid{ grid-template-columns:1fr; }
+  }
+
+  @media (max-width:480px){
+    .wrap{ padding:0 20px; }
+    .hero{ padding:44px 0 32px; gap:40px; }
+    .cta-row{ flex-wrap:wrap; }
+    .btn{ flex:1; text-align:center; }
+    .orbit-stage{ max-width:340px; }
+    .center-node{ width:96px; height:96px; }
+    .center-node .name{ font-size:14px; }
+    .node{ width:76px; }
+    .node-label{ font-size:9.5px; }
+    .node-tip{ width:150px; font-size:11px; padding:10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Talorim Group</p>
+      <h1 class="lang-en">A structured group<br>of companies, built to<br><em>operate as one.</em></h1>
+      <p class="lang-ka h1-ka" lang="ka">კომპანიების სტრუქტურირებული ჯგუფი,<br>რომელიც მოქმედებს<br><em>როგორც ერთი.</em></p>
+      <p class="lede">
+        <span class="lang-en">Talorim designs, builds, and manages a portfolio of specialized companies — each focused on a distinct market, all run on shared standards and infrastructure.</span>
+        <span class="lang-ka" lang="ka">თალორიმი აშენებს, მართავს და ავითარებს სპეციალიზებული კომპანიების პორტფელს — თითოეული ორიენტირებულია კონკრეტულ ბაზარზე, ხოლო ყველა მუშაობს საერთო სტანდარტებითა და ინფრასტრუქტურით.</span>
+      </p>
+      <div class="cta-row">
+        <a href="#divisions" class="btn btn-primary">
+          <span class="lang-en">Explore the Group</span>
+          <span class="lang-ka" lang="ka">გაეცანით ჯგუფს</span>
+        </a>
+        <a href="#direct" class="btn btn-ghost">
+          <span class="lang-en">What We Do Directly</span>
+          <span class="lang-ka" lang="ka">რას ვაკეთებთ პირდაპირ</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="orbit-stage" id="divisions">
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring inner"></div>
+
+      <div class="center-node">
+        <span class="name">Talorim</span>
+        <span class="tag">Holding</span>
+      </div>
+
+      <div class="node node-services" tabindex="0">
+        <div class="node-tip">
+          <span class="tip-title">talorim.services</span>
+          <span class="lang-en">Administrative support — language, remote assistant, virtual office, business directory.</span>
+          <span class="lang-ka" lang="ka">ადმინისტრაციული მხარდაჭერა — ენობრივი მომსახურება, დისტანციური ასისტენტი, ვირტუალური ოფისი, ბიზნეს დირექტორია.</span>
+        </div>
+        <div class="node-dot"></div>
+        <div class="node-label">Services</div>
+      </div>
+      <div class="node node-property" tabindex="0">
+        <div class="node-tip">
+          <span class="tip-title">talorim.property</span>
+          <span class="lang-en">Real estate — sale, rental, and management across Georgia.</span>
+          <span class="lang-ka" lang="ka">უძრავი ქონება — გაყიდვა, გაქირავება და მართვა საქართველოში.</span>
+        </div>
+        <div class="node-dot"></div>
+        <div class="node-label">Property</div>
+      </div>
+      <div class="node node-travel" tabindex="0">
+        <div class="node-tip">
+          <span class="tip-title">talorim.travel</span>
+          <span class="lang-en">Transportation and travel — inbound tours, trip planning and booking.</span>
+          <span class="lang-ka" lang="ka">ტრანსპორტი და მოგზაურობა — შემომავალი ტურები, მოგზაურობის დაგეგმვა და დაჯავშნა.</span>
+        </div>
+        <div class="node-dot"></div>
+        <div class="node-label">Travel</div>
+      </div>
+      <div class="node node-finance" tabindex="0">
+        <div class="node-tip">
+          <span class="tip-title">talorim.finance</span>
+          <span class="lang-en">Microfinance, lending, and payments app development. <em>(In development)</em></span>
+          <span class="lang-ka" lang="ka">მიკროსაფინანსო მომსახურება, დაკრედიტება და გადახდების აპლიკაციის შემუშავება. <em>(მუშავდება)</em></span>
+        </div>
+        <div class="node-dot"></div>
+        <div class="node-label">Finance</div>
+      </div>
+      <div class="node node-pro" tabindex="0">
+        <div class="node-tip">
+          <span class="tip-title">talorim.pro</span>
+          <span class="lang-en">Training and coaching across the group's fields of expertise. <em>(In development)</em></span>
+          <span class="lang-ka" lang="ka">ტრენინგები და კოუჩინგი ჯგუფის საქმიანობის სფეროებში. <em>(მუშავდება)</em></span>
+        </div>
+        <div class="node-dot"></div>
+        <div class="node-label">PRO</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHAT TALORIM DOES DIRECTLY ================= -->
+  <section class="direct" id="direct">
+    <div class="direct-teaser">
+      <div>
+        <h2>
+          <span class="lang-en">What Talorim Does Directly</span>
+          <span class="lang-ka" lang="ka">რას აკეთებს თალორიმი პირდაპირ</span>
+        </h2>
+        <p class="lede">
+          <span class="lang-en">Distinct from the divisions — Talorim itself advises on organizational structuring and IT infrastructure, and provides administration for entities whose own workforce handles production.</span>
+          <span class="lang-ka" lang="ka">დივიზიონებისგან განსხვავებით — თალორიმი თავად უწევს კონსულტაციას ორგანიზაციულ სტრუქტურირებასა და IT ინფრასტრუქტურაზე და უზრუნველყოფს ადმინისტრირებას იმ სუბიექტებისთვის, რომელთა საკუთარი გუნდი ეწევა წარმოებას.</span>
+        </p>
+        <div class="direct-tags">
+          <span class="direct-tag">
+            <span class="lang-en">Advisory &amp; Structuring</span>
+            <span class="lang-ka" lang="ka">კონსულტაცია და სტრუქტურირება</span>
+          </span>
+          <span class="direct-tag">
+            <span class="lang-en">Entity Management</span>
+            <span class="lang-ka" lang="ka">სუბიექტების მართვა</span>
+          </span>
+        </div>
+      </div>
+      <a href="/what-we-do" class="direct-link">
+        <span class="lang-en">See Projects & Details →</span>
+        <span class="lang-ka" lang="ka">იხილეთ პროექტები და დეტალები →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= WHY THE GROUP MODEL ================= -->
+  <section class="model">
+    <div class="model-head">
+      <h2>
+        <span class="lang-en">One standard, five specializations.</span>
+        <span class="lang-ka" lang="ka">ერთი სტანდარტი, ხუთი სპეციალიზაცია.</span>
+      </h2>
+      <p>
+        <span class="lang-en">Each division operates independently in its own market — but every one is built on the same operational foundation, so quality and client experience stay consistent no matter which Talorim company you're working with.</span>
+        <span class="lang-ka" lang="ka">თითოეული დივიზიონი დამოუკიდებლად მოქმედებს საკუთარ ბაზარზე — მაგრამ ყველა აშენებულია ერთსა და იმავე საოპერაციო საფუძველზე, რაც უზრუნველყოფს ხარისხისა და მომსახურების თანმიმდევრულობას, თალორიმის რომელ კომპანიასთანაც არ უნდა თანამშრომლობდეთ.</span>
+      </p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">
+          <span class="lang-en">Shared Infrastructure</span>
+          <span class="lang-ka" lang="ka">საერთო ინფრასტრუქტურა</span>
+        </span>
+        <h3>
+          <span class="lang-en">One operational backbone</span>
+          <span class="lang-ka" lang="ka">ერთიანი საოპერაციო საფუძველი</span>
+        </h3>
+        <p>
+          <span class="lang-en">Every division runs on the same core systems and administrative processes, so new companies launch faster and clients get a consistent experience group-wide.</span>
+          <span class="lang-ka" lang="ka">თითოეული დივიზიონი მუშაობს იმავე ძირითად სისტემებსა და ადმინისტრაციულ პროცესებზე, რაც საშუალებას აძლევს ახალ კომპანიებს უფრო სწრაფად დაიწყონ საქმიანობა და კლიენტებმა მიიღონ ერთგვაროვანი გამოცდილება მთელი ჯგუფის მასშტაბით.</span>
+        </p>
+      </div>
+      <div class="pillar">
+        <span class="num">
+          <span class="lang-en">Unified Standards</span>
+          <span class="lang-ka" lang="ka">ერთიანი სტანდარტები</span>
+        </span>
+        <h3>
+          <span class="lang-en">One bar for governance</span>
+          <span class="lang-ka" lang="ka">ერთი სტანდარტი მმართველობისთვის</span>
+        </h3>
+        <p>
+          <span class="lang-en">All entities follow the same governance, compliance, and quality benchmarks — set once at the group level, applied everywhere.</span>
+          <span class="lang-ka" lang="ka">ყველა სუბიექტი მისდევს ერთსა და იმავე მმართველობის, შესაბამისობისა და ხარისხის სტანდარტებს — განსაზღვრულს ჯგუფის დონეზე და გამოყენებულს ყველგან.</span>
+        </p>
+      </div>
+      <div class="pillar">
+        <span class="num">
+          <span class="lang-en">Group Network</span>
+          <span class="lang-ka" lang="ka">ჯგუფის ქსელი</span>
+        </span>
+        <h3>
+          <span class="lang-en">One network to draw on</span>
+          <span class="lang-ka" lang="ka">ერთი ქსელი, რომელსაც ეყრდნობი</span>
+        </h3>
+        <p>
+          <span class="lang-en">Divisions share expertise and client relationships across the group, creating opportunities no standalone company could offer on its own.</span>
+          <span class="lang-ka" lang="ka">დივიზიონები უზიარებენ ერთმანეთს გამოცდილებასა და კლიენტურ ურთიერთობებს მთელი ჯგუფის მასშტაბით, რაც ქმნის შესაძლებლობებს, რომელთა შეთავაზებაც დამოუკიდებელ კომპანიას არ შეეძლო.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWS ================= -->
+  <section class="news">
+    <div class="news-head">
+      <h2>
+        <span class="lang-en">Latest News</span>
+        <span class="lang-ka" lang="ka">უახლესი სიახლეები</span>
+      </h2>
+      <a href="/blog">View All News →</a>
+    </div>
+    <div class="news-grid">
+      {% set tb_posts = frappe.get_all("Blog Post", filters={"published": 1}, fields=["title", "route", "published_on", "blog_intro"], order_by="published_on desc", limit_page_length=3) %}
+      {% for p in tb_posts %}
+      <a class="news-card news-card-link" href="/{{ p.route }}">
+        <span class="date">{{ frappe.utils.formatdate(p.published_on, "d MMMM yyyy") }}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ (p.blog_intro or "") | truncate(160) }}</p>
+      </a>
+      {% else %}
+      <div class="news-card">
+        <span class="date"><span class="lang-en">Coming soon</span><span class="lang-ka" lang="ka">მალე</span></span>
+        <h3><span class="lang-en">First updates on the way</span><span class="lang-ka" lang="ka">პირველი სიახლეები მალე</span></h3>
+        <p><span class="lang-en">Announcements and corporate updates from across the Talorim Group will appear here.</span><span class="lang-ka" lang="ka">თალორიმის ჯგუფის განცხადებები და კორპორატიული სიახლეები აქ გამოჩნდება.</span></p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing">
+    <h2>
+      <span class="lang-en">Want to work with a Talorim company, or talk to us directly?</span>
+      <span class="lang-ka" lang="ka">გსურთ ითანამშრომლოთ თალორიმის კომპანიასთან, თუ პირდაპირ გვესაუბროთ?</span>
+    </h2>
+    <div class="cta-row">
+      <a href="/contact" class="btn btn-primary">
+        <span class="lang-en">Contact Talorim</span>
+        <span class="lang-ka" lang="ka">დაუკავშირდით თალორიმს</span>
+      </a>
+      <a href="#divisions" class="btn btn-ghost">
+        <span class="lang-en">Browse Divisions</span>
+        <span class="lang-ka" lang="ka">დივიზიონების დათვალიერება</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Positioning of the orbit is pure CSS now — this script only adds
+  // an optional convenience: tapping a node toggles its tooltip on
+  // touch devices that don't reliably support :hover/:focus-visible.
+  // If this script doesn't run (e.g. stripped by the CMS), the
+  // diagram still renders correctly and hover/focus still work.
+  const nodes = document.querySelectorAll('.node');
+  nodes.forEach(node => {
+    node.addEventListener('click', (e) => {
+      const wasActive = node.classList.contains('is-active');
+      nodes.forEach(n => n.classList.remove('is-active'));
+      if(!wasActive) node.classList.add('is-active');
+      e.stopPropagation();
+    });
+  });
+  document.addEventListener('click', () => {
+    nodes.forEach(n => n.classList.remove('is-active'));
+  });
+</script>
+
+</body>
+</html>
+<style>/* a11y: readable division labels on charcoal */ .node-tip .tip-title{color:#B9BEC8;}</style>

@@ -1,0 +1,219 @@
+
+
+
+<meta charset="UTF-8" lang="ka">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" lang="ka">
+<title lang="ka">Talorim Travel — ტრანსპორტი და მოგზაურობა</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" lang="ka">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet" lang="ka">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .btn{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-1px); background:var(--accent); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- DIVISION HERO ---------- */
+  .division-hero{
+    padding:76px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .division-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(30px, 3.6vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+    max-width:20ch;
+  }
+  .division-hero .lede{
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0 0 28px;
+  }
+  .division-hero .cta-row{ display:flex; gap:14px; }
+
+  /* ---------- OFFERINGS GRID ---------- */
+  .offerings{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .offerings-head{
+    max-width:56ch;
+    margin-bottom:40px;
+  }
+  .offerings-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0 0 10px;
+  }
+  .offerings-head p{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .offer-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .offer-card{
+    background:var(--panel);
+    padding:32px;
+  }
+  .offer-card .num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    letter-spacing:.08em;
+  }
+  .offer-card h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:19px;
+    margin:14px 0 10px;
+  }
+  .offer-card p{
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing{
+    padding:56px 0 80px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    max-width:36ch;
+  }
+
+  @media (max-width:860px){
+    .offer-grid{ grid-template-columns:1fr; }
+  }
+</style>
+
+
+
+<div class="wrap" lang="ka">
+
+  <!-- ================= DIVISION HERO ================= -->
+  <section class="division-hero">
+    <p class="eyebrow">Talorim Travel · თალორიმის კომპანია</p>
+    <h1>ტრანსპორტი და მოგზაურობა — სრულად დაგეგმილი.</h1>
+    <p class="lede">Talorim Travel გთავაზობთ სატრანსპორტო და სამოგზაურო გადაწყვეტებს საქართველოში — სტუმრებისთვის შემომყვანი ტურებით დაწყებული, მოგზაურობის დაგეგმვითა და დაჯავშნით დამთავრებული, საკუთარი სატრანსპორტო ქსელის მხარდაჭერით.</p>
+    <div class="cta-row">
+      <a href="https://talorim.travel" class="btn btn-primary">ეწვიეთ talorim.travel →</a>
+      <a href="/ka/contact" class="btn btn-ghost">დაგვიკავშირდით</a>
+    </div>
+  </section>
+
+  <!-- ================= OFFERINGS ================= -->
+  <section class="offerings">
+    <div class="offerings-head">
+      <h2>რას გთავაზობთ Talorim Travel</h2>
+      <p>სატრანსპორტო და სამოგზაურო მომსახურება როგორც სტუმრებისთვის, ისე დამოუკიდებელი მოგზაურობისთვის.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card">
+        <span class="num">01</span>
+        <h3>ტრანსპორტი</h3>
+        <p>სატრანსპორტო გადაწყვეტები მთელ საქართველოში, თალორიმის საკუთარი მძღოლებისა და კურიერების ქსელის მხარდაჭერით.</p>
+      </div>
+      <div class="offer-card">
+        <span class="num">02</span>
+        <h3>შემომყვანი ტურები</h3>
+        <p>გიდით მომსახურებული ტურები საქართველოში ჩამოსული სტუმრებისთვის, ქვეყნის მთავარი მიმართულებებითა და შთაბეჭდილებებით.</p>
+      </div>
+      <div class="offer-card">
+        <span class="num">03</span>
+        <h3>მოგზაურობის დაგეგმვა და დაჯავშნა</h3>
+        <p>მოგზაურობის სრული დაგეგმვა და დაჯავშნა, რათა მოგზაურებს თითოეული დეტალის კოორდინაცია თავად არ მოუწიოთ.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing">
+    <h2>გეგმავთ მოგზაურობას ან გჭირდებათ ტრანსპორტი საქართველოში?</h2>
+    <div class="cta-row">
+      <a href="https://talorim.travel" class="btn btn-primary">გაეცანით Talorim Travel-ს</a>
+      <a href="/ka" class="btn btn-ghost">თალორიმზე დაბრუნება</a>
+    </div>
+  </section>
+
+</div>
+
+
+
+

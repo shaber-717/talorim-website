@@ -1,0 +1,19 @@
+User-agent: *
+Disallow: /app
+Disallow: /api/
+Disallow: /desk
+Disallow: /login
+Disallow: /update-password
+Disallow: /helpdesk
+Disallow: /crm
+Disallow: /drive
+Disallow: /insights
+Disallow: /raven
+Disallow: /builder
+Disallow: /printview
+Disallow: /talorim-bible
+Disallow: /docs
+Disallow: /admin-docs
+Disallow: /wiki-app
+
+Sitemap: https://talorim.com/sitemap.xml

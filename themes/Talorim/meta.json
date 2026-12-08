@@ -1,0 +1,19 @@
+{
+  "background_color": "",
+  "button_gradients": 0,
+  "button_rounded_corners": 1,
+  "button_shadows": 1,
+  "custom": 1,
+  "custom_overrides": "",
+  "dark_color": "Talorim Charcoal",
+  "font_properties": "wght@300;400;500;600;700;800",
+  "google_font": "ROBOTO",
+  "ignored_apps": [],
+  "light_color": "Talorim Ivory",
+  "module": "Website",
+  "name": "Talorim",
+  "primary_color": "Talorim Charcoal",
+  "text_color": "Talorim Ivory",
+  "theme": "Talorim",
+  "theme_url": "/files/website_theme/talorim_d8340500.css"
+}

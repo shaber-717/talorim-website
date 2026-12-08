@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Agreement — Talorim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- REVIEW NOTICE ---------- */
+  .review-notice{
+    background:#FBF2E4;
+    border:1px solid var(--accent);
+    border-radius:2px;
+    padding:20px 24px;
+    margin:32px 0 0;
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink);
+  }
+  .review-notice strong{ color:var(--accent); }
+
+  /* ---------- PAGE HERO ---------- */
+  .legal-hero{
+    padding:40px 0 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .legal-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(28px, 3.2vw, 38px);
+    line-height:1.15;
+    margin:0 0 14px;
+  }
+  .legal-hero .meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- LEGAL BODY ---------- */
+  .legal-body{
+    padding:48px 0 100px;
+  }
+  .legal-body section{
+    margin-bottom:40px;
+  }
+  .legal-body h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:20px;
+    margin:0 0 14px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .legal-body h2 .num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent);
+  }
+  .legal-body h3{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14.5px;
+    margin:20px 0 8px;
+  }
+  .legal-body p{
+    font-size:14px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .legal-body ul{
+    margin:0 0 14px;
+    padding-left:20px;
+  }
+  .legal-body li{
+    font-size:14px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .legal-body a{ color:var(--ink); }
+  .legal-body strong{ color:var(--ink); font-weight:600; }
+
+  .placeholder{
+    color:var(--accent);
+    font-family:var(--mono);
+    font-size:12.5px;
+  }
+
+  .toc{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:24px 28px;
+    margin-bottom:8px;
+  }
+  .toc h2{ font-size:15px; margin:0 0 12px; }
+  .toc ol{
+    margin:0;
+    padding-left:18px;
+    columns:2;
+    gap:24px;
+  }
+  .toc li{
+    font-size:13px;
+    margin-bottom:8px;
+    break-inside:avoid;
+  }
+  .toc a{
+    color:var(--ink-soft);
+    text-decoration:none;
+  }
+  .toc a:hover{ color:var(--accent); }
+
+  @media (max-width:600px){
+    .toc ol{ columns:1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= REVIEW NOTICE ================= -->
+  <div class="review-notice">
+    <strong>Before publishing:</strong> this draft covers the standard sections a User Agreement / Terms of Use needs, written with Georgian civil law as the assumed governing framework. It is not a substitute for review by a Georgian-qualified lawyer — liability limitations, dispute resolution mechanics, and consumer protection provisions in particular need to be checked against current Georgian law and your actual business terms before publishing. <span class="placeholder">[bracketed placeholders]</span> mark facts only you can fill in.
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section class="legal-hero">
+    <p class="eyebrow">Legal</p>
+    <h1>User Agreement</h1>
+    <p class="meta">Effective date: <span class="placeholder">[insert date]</span> · Last updated: <span class="placeholder">[insert date]</span></p>
+  </section>
+
+  <section class="legal-body">
+
+    <div class="toc">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#acceptance">Acceptance of Terms</a></li>
+        <li><a href="#who-we-are">About Talorim</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#use-of-site">Use of the Site &amp; Services</a></li>
+        <li><a href="#accounts">Accounts &amp; Inquiries</a></li>
+        <li><a href="#ip">Intellectual Property</a></li>
+        <li><a href="#third-party">Third-Party Links &amp; Subsidiary Sites</a></li>
+        <li><a href="#disclaimers">Disclaimers</a></li>
+        <li><a href="#liability">Limitation of Liability</a></li>
+        <li><a href="#indemnity">Indemnification</a></li>
+        <li><a href="#termination">Termination of Access</a></li>
+        <li><a href="#governing-law">Governing Law &amp; Disputes</a></li>
+        <li><a href="#changes">Changes to This Agreement</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </div>
+
+    <section id="acceptance">
+      <h2><span class="num">01</span> Acceptance of Terms</h2>
+      <p>By accessing or using talorim.com (the "Site"), you agree to be bound by this User Agreement (the "Agreement"). If you do not agree to these terms, please do not use the Site.</p>
+    </section>
+
+    <section id="who-we-are">
+      <h2><span class="num">02</span> About Talorim</h2>
+      <p>The Site is operated by Talorim <span class="placeholder">[full legal entity name and registration number]</span>, a holding company that directly provides advisory on organizational structuring and IT infrastructure selection, and administration/management solutions for entities whose own workforce carries out production or other operational activities. Talorim's registered address is <span class="placeholder">[registered address]</span>.</p>
+    </section>
+
+    <section id="eligibility">
+      <h2><span class="num">03</span> Eligibility</h2>
+      <p>The Site is intended for individuals and organizations seeking information about Talorim and its group of companies, or engaging Talorim's own advisory or entity management services. By using the Site, you represent that you have the legal capacity to enter into this Agreement.</p>
+    </section>
+
+    <section id="use-of-site">
+      <h2><span class="num">04</span> Use of the Site &amp; Services</h2>
+      <p>You agree to use the Site only for lawful purposes and in a manner consistent with this Agreement. You agree not to:</p>
+      <ul>
+        <li>Use the Site in any way that violates applicable Georgian or international law</li>
+        <li>Attempt to gain unauthorized access to the Site, its systems, or related networks</li>
+        <li>Interfere with or disrupt the operation of the Site</li>
+        <li>Use automated means (bots, scrapers) to access the Site without our prior written consent</li>
+        <li>Misrepresent your identity or affiliation when contacting Talorim</li>
+      </ul>
+    </section>
+
+    <section id="accounts">
+      <h2><span class="num">05</span> Accounts &amp; Inquiries</h2>
+      <p><span class="placeholder">[If the Site does not currently offer user accounts or logins, this section can note that no account is required to browse the Site, and that information submitted through contact or inquiry forms is handled per the Privacy Policy. If accounts are added later — e.g. a client portal — this section will need account-specific terms: registration accuracy, credential security, and account termination rights.]</span></p>
+    </section>
+
+    <section id="ip">
+      <h2><span class="num">06</span> Intellectual Property</h2>
+      <p>All content on the Site — including text, graphics, logos, and design — is the property of Talorim or its licensors and is protected by applicable intellectual property laws, unless otherwise stated. You may not reproduce, distribute, or create derivative works from Site content without our prior written permission, except for personal, non-commercial use.</p>
+    </section>
+
+    <section id="third-party">
+      <h2><span class="num">07</span> Third-Party Links &amp; Subsidiary Sites</h2>
+      <p>The Site links to websites operated by Talorim's subsidiary companies (Talorim Services, Talorim Property, Talorim Travel, Talorim Finance, and Talorim PRO), each of which may have its own terms of use and privacy policy. This Agreement governs your use of talorim.com only; please review each subsidiary site's own terms before using it. The Site may also link to third-party websites not affiliated with Talorim, over which we have no control and for which we are not responsible.</p>
+    </section>
+
+    <section id="disclaimers">
+      <h2><span class="num">08</span> Disclaimers</h2>
+      <p>The Site and its content are provided "as is" without warranties of any kind, whether express or implied, including but not limited to warranties of accuracy, completeness, or fitness for a particular purpose. Talorim does not guarantee that the Site will be uninterrupted, error-free, or secure at all times.</p>
+    </section>
+
+    <section id="liability">
+      <h2><span class="num">09</span> Limitation of Liability</h2>
+      <p>To the maximum extent permitted by Georgian law, Talorim shall not be liable for any indirect, incidental, or consequential damages arising from your use of, or inability to use, the Site. <span class="placeholder">[This section in particular needs legal review — enforceable limitation-of-liability language depends on Georgian civil law and the nature of services actually provided.]</span></p>
+    </section>
+
+    <section id="indemnity">
+      <h2><span class="num">10</span> Indemnification</h2>
+      <p>You agree to indemnify and hold Talorim harmless from any claims, damages, or expenses arising from your violation of this Agreement or misuse of the Site.</p>
+    </section>
+
+    <section id="termination">
+      <h2><span class="num">11</span> Termination of Access</h2>
+      <p>Talorim reserves the right to restrict or terminate your access to the Site at its discretion, without notice, for conduct that violates this Agreement or is otherwise harmful to Talorim, other users, or third parties.</p>
+    </section>
+
+    <section id="governing-law">
+      <h2><span class="num">12</span> Governing Law &amp; Disputes</h2>
+      <p>This Agreement is governed by the laws of Georgia. Any disputes arising from this Agreement or your use of the Site shall be subject to the jurisdiction of the courts of Georgia, unless otherwise required by applicable consumer protection law. <span class="placeholder">[Confirm whether a specific dispute resolution mechanism — e.g. mediation or arbitration — should be included before this is finalized.]</span></p>
+    </section>
+
+    <section id="changes">
+      <h2><span class="num">13</span> Changes to This Agreement</h2>
+      <p>Talorim may update this Agreement from time to time. The "Last updated" date at the top of this page reflects the most recent revision. Continued use of the Site after changes take effect constitutes acceptance of the revised Agreement.</p>
+    </section>
+
+    <section id="contact">
+      <h2><span class="num">14</span> Contact</h2>
+      <p>Questions about this Agreement can be directed to:</p>
+      <p>
+        <span class="placeholder">[Talorim contact email]</span><br>
+        <span class="placeholder">[Talorim registered address]</span>
+      </p>
+    </section>
+
+  </section>
+
+</div>
+
+</body>
+</html>

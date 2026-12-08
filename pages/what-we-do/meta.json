@@ -1,0 +1,19 @@
+{
+  "content_type": "HTML",
+  "dynamic_route": 0,
+  "dynamic_template": 0,
+  "enable_comments": 0,
+  "full_width": 1,
+  "insert_style": 0,
+  "meta_description": "Talorim advises organizations on structure, management tools and IT infrastructure, and provides management and administration for SMEs.",
+  "meta_image": "/files/logo-web-transparent.png",
+  "meta_title": "Business Consulting & Entity Management | Talorim",
+  "name": "what-we-do",
+  "page_blocks": [],
+  "published": 1,
+  "route": "what-we-do",
+  "show_sidebar": 0,
+  "show_title": 0,
+  "text_align": "Left",
+  "title": "Business Consulting & Entity Management | Talorim"
+}

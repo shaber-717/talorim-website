@@ -1,0 +1,18 @@
+{
+  "content_type": "HTML",
+  "dynamic_route": 0,
+  "dynamic_template": 1,
+  "enable_comments": 0,
+  "full_width": 1,
+  "insert_style": 0,
+  "meta_description": "თალორიმ ჯგუფისა და მისი დივიზიონების სიახლეები და განახლებები.",
+  "meta_title": "სიახლეები | თალორიმ ჯგუფი",
+  "name": "სიახლეები-|-თალორიმ-ჯგუფი",
+  "page_blocks": [],
+  "published": 1,
+  "route": "ka/blog",
+  "show_sidebar": 0,
+  "show_title": 0,
+  "text_align": "Left",
+  "title": "სიახლეები | თალორიმ ჯგუფი"
+}

@@ -1,0 +1,19 @@
+{
+  "content_type": "HTML",
+  "dynamic_route": 0,
+  "dynamic_template": 0,
+  "enable_comments": 0,
+  "full_width": 1,
+  "insert_style": 0,
+  "meta_description": "Talorim PRO offers professional training and coaching: translator/interpreter, administrative and virtual assistant, and real estate agent courses.",
+  "meta_image": "/files/logo-web-transparent.png",
+  "meta_title": "Talorim PRO | Professional Training & Coaching",
+  "name": "pro",
+  "page_blocks": [],
+  "published": 1,
+  "route": "divisions/talorim-pro",
+  "show_sidebar": 0,
+  "show_title": 0,
+  "text_align": "Left",
+  "title": "Talorim PRO | Professional Training & Coaching"
+}

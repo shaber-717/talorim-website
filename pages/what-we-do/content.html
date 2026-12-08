@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Talorim Does — Talorim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .btn{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-1px); background:var(--accent); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- PAGE HERO ---------- */
+  .page-hero{
+    padding:76px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .page-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(30px, 3.6vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+    max-width:18ch;
+  }
+  .page-hero .lede{
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0;
+  }
+
+  /* ---------- SERVICE DETAIL BLOCKS ---------- */
+  .services{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .service-block{
+    display:grid;
+    grid-template-columns:0.5fr 1fr;
+    gap:48px;
+    padding:44px 0;
+  }
+  .service-block + .service-block{
+    border-top:1px solid var(--line);
+  }
+  .service-block .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    color:var(--accent);
+    text-transform:uppercase;
+  }
+  .service-block h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:24px;
+    margin:12px 0 0;
+  }
+  .service-block .body p{
+    font-size:15px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+  }
+  .service-block .includes{
+    list-style:none;
+    margin:20px 0 0;
+    padding:0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 24px;
+  }
+  .service-block .includes li{
+    font-size:13.5px;
+    color:var(--ink);
+    padding-left:16px;
+    position:relative;
+  }
+  .service-block .includes li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{
+    padding:64px 0 96px;
+  }
+  .projects-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:36px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .projects-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0;
+  }
+  .projects-head .sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    max-width:40ch;
+  }
+  .project-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .project-card{
+    background:var(--panel);
+    padding:32px;
+  }
+  .project-card .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:12px;
+  }
+  .project-card .client{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .project-card .year{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--ink-soft);
+  }
+  .project-card h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:18px;
+    margin:0 0 10px;
+  }
+  .project-card p{
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .project-card .placeholder-note{
+    display:inline-block;
+    margin-top:14px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.04em;
+    color:var(--accent);
+    text-transform:uppercase;
+  }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing{
+    padding:56px 0 80px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    max-width:36ch;
+  }
+  .cta-row{ display:flex; gap:14px; }
+
+  @media (max-width:760px){
+    .service-block{ grid-template-columns:1fr; gap:16px; }
+    .service-block .includes{ grid-template-columns:1fr; }
+    .project-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= PAGE HERO ================= -->
+  <section class="page-hero">
+    <p class="eyebrow">What Talorim Does</p>
+    <h1>Advisory and entity management, direct from the holding company.</h1>
+    <p class="lede">Separate from the divisions, these are the two things Talorim itself provides — to organizations structuring their operations, and to SMEs that need administrative backing for the work their own teams already do.</p>
+  </section>
+
+  <!-- ================= SERVICE DETAIL BLOCKS ================= -->
+  <section class="services">
+    <div class="service-block">
+      <div>
+        <span class="tag">01</span>
+        <h2>Advisory &amp; Structuring</h2>
+      </div>
+      <div class="body">
+        <p>We advise organizations on how to structure their operations, and help select the right management tools and IT infrastructure — including software services — to run efficiently from day one.</p>
+        <p>This typically means sitting with a founder or leadership team early, mapping out how the organization should be structured, then narrowing down the systems and services that fit that structure rather than the other way around.</p>
+        <ul class="includes">
+          <li>Organizational structuring</li>
+          <li>Management tool selection</li>
+          <li>IT infrastructure planning</li>
+          <li>Software service selection</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div>
+        <span class="tag">02</span>
+        <h2>Entity Management</h2>
+      </div>
+      <div class="body">
+        <p>For SMEs whose own workforce carries out production or other operational activities, we provide administration and management solutions — so the entity runs smoothly without the owner needing to build out a full back office.</p>
+        <p>This is entity-level support: the client's team does the work they're already doing, while Talorim handles the administrative layer that keeps the operation running cleanly.</p>
+        <ul class="includes">
+          <li>Administrative support</li>
+          <li>Operational oversight</li>
+          <li>Management solutions</li>
+          <li>Back-office coordination</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="projects">
+    <div class="projects-head">
+      <h2>Projects</h2>
+      <p class="sub">A selection of organizations Talorim has advised or managed directly.</p>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="meta">
+          <span class="client">Gedevanishvili &amp; Co LLC</span>
+          <span class="year">2022</span>
+        </div>
+        <h3>Integrated IT environment for tracked deals</h3>
+        <p>Transitioned the real estate agency's information technology to an integrated solution of Microsoft Office and ZOHO CRM — creating one environment where every deal, negotiation and client meeting is tracked and traceable, from first contact to closing.</p>
+        <span class="placeholder-note">Microsoft Office · ZOHO CRM · Integration</span>
+      </div>
+      <div class="project-card">
+        <div class="meta">
+          <span class="client">NCD — New City Development LLC</span>
+          <span class="year">2023</span>
+        </div>
+        <h3>Call center for the Likani and Wyndham Borjomi branches</h3>
+        <p>For the real estate developer's Likani and Wyndham Borjomi branches, Talorim established a 3CX-based call center combining landline and cellular connectivity, integrated 3CX with ZOHO CRM, invoicing and social media apps, and delivered user manuals and development plans for the team.</p>
+        <span class="placeholder-note">3CX · ZOHO CRM · Call Center</span>
+      </div>
+      <div class="project-card">
+        <div class="meta">
+          <span class="client">K &amp; B Logistics LLC</span>
+          <span class="year">2025</span>
+        </div>
+        <h3>Structure for international shipping coordination</h3>
+        <p>For a Georgia-registered logistics entity operating within the customs-adjacent terminals of Tbilisi International Airport, Talorim developed the organizational structure for coordinating international shipping and transportation resources.</p>
+        <span class="placeholder-note">Logistics · Organizational Structure</span>
+      </div>
+      <div class="project-card">
+        <div class="meta">
+          <span class="client">Traffic Travel LLC</span>
+          <span class="year">2026</span>
+        </div>
+        <h3>Web presence and CRM for an inbound tour agency</h3>
+        <p>For a Georgia-registered inbound tour agency, Talorim developed the web-presence plan, established the agency's web presence and maintains its foundation systems — alongside the development of a tailored CRM solution.</p>
+        <span class="placeholder-note">Web Presence · CRM · Maintenance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing">
+    <h2>Considering structuring advice, or need an entity managed?</h2>
+    <div class="cta-row">
+      <a href="/contact" class="btn btn-primary">Talk to Talorim</a>
+      <a href="/" class="btn btn-ghost">Back to Overview</a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

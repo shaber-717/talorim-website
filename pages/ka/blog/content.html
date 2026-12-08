@@ -1,0 +1,21 @@
+<style>
+.ka-article{max-width:760px;margin:0 auto;padding:72px 24px 96px;}
+.ka-article .back{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;}
+.ka-article .date{display:block;margin:28px 0 10px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+.ka-article h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.15;margin:0 0 18px;}
+.ka-article .intro{font-size:18px;line-height:1.6;color:var(--ink-soft);margin:0 0 36px;}
+.ka-article .body{font-size:16px;line-height:1.8;color:var(--ink);}
+.ka-article .body h2,.ka-article .body h3{font-family:var(--display);font-weight:500;margin:40px 0 12px;}
+.ka-article .body a{color:var(--ink);text-decoration:underline;}
+.ka-article .en-link{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;}
+.ka-news{max-width:960px;margin:0 auto;padding:72px 24px 96px;}
+.ka-news h1{font-family:var(--display);font-weight:500;font-size:clamp(32px,4vw,48px);margin:0 0 12px;}
+.ka-news .lead{color:var(--ink-soft);margin:0 0 40px;}
+.ka-news .item{display:block;padding:28px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);}
+.ka-news .item .date{font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+.ka-news .item h2{font-family:var(--display);font-weight:500;font-size:24px;margin:8px 0;}
+.ka-news .item p{color:var(--ink-soft);margin:0;line-height:1.6;}
+</style><section class="ka-news" lang="ka"><h1>სიახლეები</h1><p class="lead">თალორიმ ჯგუფისა და მისი დივიზიონების სიახლეები და განახლებები.</p>
+{% set ka_posts = frappe.get_all("Web Page", filters={"published": 1, "route": ["like", "ka/blog/%"]}, fields=["title", "route", "start_date", "meta_description"], order_by="start_date desc") %}
+{% for p in ka_posts %}<a class="item" href="/{{ p.route }}"><span class="date">{{ frappe.utils.formatdate(p.start_date, "dd.MM.yyyy") }}</span><h2>{{ p.title }}</h2><p>{{ p.meta_description or "" }}</p></a>{% else %}<p>სიახლეები მალე დაემატება.</p>{% endfor %}
+<p class="en-link" style="margin-top:40px"><a href="/blog">English news →</a></p></section>

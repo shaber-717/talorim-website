@@ -1,0 +1,316 @@
+
+
+
+<meta charset="UTF-8" lang="ka">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" lang="ka">
+<title lang="ka">Talorim PRO — სწავლება და ქოუჩინგი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" lang="ka">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet" lang="ka">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .btn{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-1px); background:var(--accent); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- DIVISION HERO ---------- */
+  .division-hero{
+    padding:76px 0 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .division-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(30px, 3.6vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+    max-width:22ch;
+  }
+  .division-hero .lede{
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0 0 32px;
+  }
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:14px 20px;
+    border-radius:2px;
+  }
+  .status-dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    flex-shrink:0;
+  }
+  .status-badge .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .status-badge .value{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink);
+    font-weight:600;
+    margin-left:4px;
+  }
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap{
+    padding:64px 0 96px;
+  }
+  .roadmap-head{
+    max-width:60ch;
+    margin-bottom:44px;
+  }
+  .roadmap-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0 0 12px;
+  }
+  .roadmap-head p{
+    font-size:14px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  .course-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .course-row{
+    display:grid;
+    grid-template-columns:56px 1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .course-list .course-row:last-child{ border-bottom:1px solid var(--line); }
+  .course-row .index{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .course-row.launching .index{ color:var(--accent); font-weight:600; }
+  .course-row h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:17px;
+    margin:0;
+  }
+  .course-row .group-tag{
+    display:block;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .course-row .status{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    text-align:right;
+  }
+  .course-row.launching .status{ color:var(--accent); font-weight:600; }
+  .course-row:not(.launching) .status{ color:var(--ink-soft); }
+
+  @media (max-width:640px){
+    .course-row{
+      grid-template-columns:32px 1fr;
+      row-gap:6px;
+    }
+    .course-row .status{
+      grid-column:2;
+      text-align:left;
+    }
+  }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing{
+    padding:56px 0 80px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    max-width:36ch;
+  }
+</style>
+
+
+
+<div class="wrap" lang="ka">
+
+  <!-- ================= DIVISION HERO ================= -->
+  <section class="division-hero">
+    <p class="eyebrow">Talorim PRO · თალორიმის კომპანია</p>
+    <h1>სწავლება და ქოუჩინგი ჯგუფის საკუთარი სფეროების გარშემო.</h1>
+    <p class="lede">Talorim PRO ატარებს სწავლებასა და ქოუჩინგს იმ სფეროებში, სადაც თალორიმ ჯგუფი უკვე საქმიანობს — დაწყებული წერილობითი და ზეპირი თარგმანით, შემდგომი გაფართოებით.</p>
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      <span class="label">პირველი კურსი უკვე დაიწყო</span>
+      <span class="value">1 ოქტომბერი, 2026</span>
+    </div>
+  </section>
+
+  <!-- ================= ROADMAP ================= -->
+  <section class="roadmap">
+    <div class="roadmap-head">
+      <h2>სწავლების გეგმა</h2>
+      <p>კურსების ჩამონათვალი თანდათან გაიზრდება — აი, მათი გაშვების თანმიმდევრობა.</p>
+    </div>
+
+    <div class="course-list">
+      <div class="course-row launching">
+        <span class="index">01</span>
+        <div>
+          <h3>მთარგმნელის/თარჯიმნის სწავლება — I დონე</h3>
+          <span class="group-tag">ენა და კომუნიკაცია</span>
+        </div>
+        <span class="status">დაწყება: 1 ოქტომბერი, 2026</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">02</span>
+        <div>
+          <h3>მთარგმნელის/თარჯიმნის სწავლება — II დონე</h3>
+          <span class="group-tag">ენა და კომუნიკაცია</span>
+        </div>
+        <span class="status">შემდეგი</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">03</span>
+        <div>
+          <h3>მთარგმნელის/თარჯიმნის სწავლება — III დონე</h3>
+          <span class="group-tag">ენა და კომუნიკაცია</span>
+        </div>
+        <span class="status">შემდეგი</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">04</span>
+        <div>
+          <h3>ადმინისტრაციული ასისტენტის სწავლება</h3>
+          <span class="group-tag">ადმინისტრირება და მხარდაჭერა</span>
+        </div>
+        <span class="status">შემდეგი</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">05</span>
+        <div>
+          <h3>ვირტუალური ასისტენტის სწავლება</h3>
+          <span class="group-tag">ადმინისტრირება და მხარდაჭერა</span>
+        </div>
+        <span class="status">შემდეგი</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">06</span>
+        <div>
+          <h3>უძრავი ქონების აგენტის ეთიკა და ოპერაციები — I დონე</h3>
+          <span class="group-tag">უძრავი ქონება</span>
+        </div>
+        <span class="status">შემდეგი</span>
+      </div>
+
+      <div class="course-row">
+        <span class="index">07</span>
+        <div>
+          <h3>უძრავი ქონების აგენტის სრული სასწავლო კურსი</h3>
+          <span class="group-tag">უძრავი ქონება</span>
+        </div>
+        <span class="status">შემდეგი</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing">
+    <h2>გსურთ მიიღოთ შეტყობინება ახალი კურსების გაშვებისას?</h2>
+    <div class="cta-row">
+      <a href="/ka/contact" class="btn btn-primary">დაგვიკავშირდით</a>
+      <a href="/ka" class="btn btn-ghost">თალორიმზე დაბრუნება</a>
+    </div>
+  </section>
+
+</div>
+
+

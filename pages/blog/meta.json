@@ -1,0 +1,20 @@
+{
+  "content_type": "HTML",
+  "dynamic_route": 0,
+  "dynamic_template": 0,
+  "enable_comments": 0,
+  "full_width": 1,
+  "insert_style": 1,
+  "meta_description": "Announcements, corporate updates, events and press releases from across the Talorim Group and its divisions.",
+  "meta_image": "/files/logo-web-transparent.png",
+  "meta_title": "News & Announcements | Talorim Group",
+  "module": "",
+  "name": "news",
+  "page_blocks": [],
+  "published": 1,
+  "route": "blog",
+  "show_sidebar": 0,
+  "show_title": 0,
+  "text_align": "Left",
+  "title": "News & Announcements | Talorim Group"
+}

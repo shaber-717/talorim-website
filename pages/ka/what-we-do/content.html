@@ -1,0 +1,352 @@
+
+
+
+<meta charset="UTF-8" lang="ka">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" lang="ka">
+<title lang="ka">რას აკეთებს თალორიმი — Talorim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" lang="ka">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet" lang="ka">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .btn{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-1px); background:var(--accent); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  /* ---------- PAGE HERO ---------- */
+  .page-hero{
+    padding:76px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .page-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(30px, 3.6vw, 44px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+    max-width:18ch;
+  }
+  .page-hero .lede{
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0;
+  }
+
+  /* ---------- SERVICE DETAIL BLOCKS ---------- */
+  .services{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .service-block{
+    display:grid;
+    grid-template-columns:0.5fr 1fr;
+    gap:48px;
+    padding:44px 0;
+  }
+  .service-block + .service-block{
+    border-top:1px solid var(--line);
+  }
+  .service-block .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    color:var(--accent);
+    text-transform:uppercase;
+  }
+  .service-block h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:24px;
+    margin:12px 0 0;
+  }
+  .service-block .body p{
+    font-size:15px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+  }
+  .service-block .includes{
+    list-style:none;
+    margin:20px 0 0;
+    padding:0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 24px;
+  }
+  .service-block .includes li{
+    font-size:13.5px;
+    color:var(--ink);
+    padding-left:16px;
+    position:relative;
+  }
+  .service-block .includes li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{
+    padding:64px 0 96px;
+  }
+  .projects-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:36px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .projects-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:26px;
+    margin:0;
+  }
+  .projects-head .sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    max-width:40ch;
+  }
+  .project-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .project-card{
+    background:var(--panel);
+    padding:32px;
+  }
+  .project-card .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:12px;
+  }
+  .project-card .client{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .project-card .year{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--ink-soft);
+  }
+  .project-card h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:18px;
+    margin:0 0 10px;
+  }
+  .project-card p{
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .project-card .placeholder-note{
+    display:inline-block;
+    margin-top:14px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.04em;
+    color:var(--accent);
+    text-transform:uppercase;
+  }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing{
+    padding:56px 0 80px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    max-width:36ch;
+  }
+  .cta-row{ display:flex; gap:14px; }
+
+  @media (max-width:760px){
+    .service-block{ grid-template-columns:1fr; gap:16px; }
+    .service-block .includes{ grid-template-columns:1fr; }
+    .project-grid{ grid-template-columns:1fr; }
+  }
+</style>
+
+
+
+<div class="wrap" lang="ka">
+
+  <!-- ================= PAGE HERO ================= -->
+  <section class="page-hero">
+    <p class="eyebrow">რას აკეთებს თალორიმი</p>
+    <h1>საკონსულტაციო მომსახურება და საწარმოების მართვა — უშუალოდ ჰოლდინგური კომპანიისგან.</h1>
+    <p class="lede">დივიზიონებისგან განცალკევებით, ეს არის ორი მიმართულება, რომელსაც თალორიმი თავად უზრუნველყოფს — ორგანიზაციებისთვის, რომლებიც საკუთარი საქმიანობის სტრუქტურირებას ახდენენ, და მცირე და საშუალო საწარმოებისთვის, რომლებსაც ადმინისტრაციული მხარდაჭერა სჭირდებათ იმ საქმისთვის, რასაც მათი გუნდები უკვე აკეთებენ.</p>
+  </section>
+
+  <!-- ================= SERVICE DETAIL BLOCKS ================= -->
+  <section class="services">
+    <div class="service-block">
+      <div>
+        <span class="tag">01</span>
+        <h2>კონსულტაცია და სტრუქტურირება</h2>
+      </div>
+      <div class="body">
+        <p>ორგანიზაციებს ვუწევთ კონსულტაციას საქმიანობის სტრუქტურირებაში და ვეხმარებით სწორი მართვის ინსტრუმენტებისა და IT ინფრასტრუქტურის — მათ შორის პროგრამული სერვისების — შერჩევაში, რათა პირველივე დღიდან ეფექტიანად იმუშაონ.</p>
+        <p>როგორც წესი, ეს გულისხმობს დამფუძნებელთან ან ხელმძღვანელ გუნდთან ადრეულ ეტაპზე მუშაობას, ორგანიზაციის სასურველი სტრუქტურის განსაზღვრას და შემდეგ იმ სისტემებისა და სერვისების შერჩევას, რომლებიც ამ სტრუქტურას შეესაბამება — და არა პირიქით.</p>
+        <ul class="includes">
+          <li>ორგანიზაციული სტრუქტურირება</li>
+          <li>მართვის ინსტრუმენტების შერჩევა</li>
+          <li>IT ინფრასტრუქტურის დაგეგმვა</li>
+          <li>პროგრამული სერვისების შერჩევა</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div>
+        <span class="tag">02</span>
+        <h2>საწარმოების მართვა</h2>
+      </div>
+      <div class="body">
+        <p>მცირე და საშუალო საწარმოებისთვის, რომელთა საკუთარი თანამშრომლები ახორციელებენ წარმოებას ან სხვა ოპერაციულ საქმიანობას, ვუზრუნველყოფთ ადმინისტრირებისა და მართვის გადაწყვეტებს — რათა საწარმომ შეუფერხებლად იმუშაოს და მფლობელს არ დასჭირდეს სრული ბექ-ოფისის შექმნა.</p>
+        <p>ეს არის მხარდაჭერა საწარმოს დონეზე: კლიენტის გუნდი აგრძელებს თავის საქმეს, ხოლო თალორიმი უზრუნველყოფს ადმინისტრაციულ ფენას, რომელიც საქმიანობის გამართულ მუშაობას განაპირობებს.</p>
+        <ul class="includes">
+          <li>ადმინისტრაციული მხარდაჭერა</li>
+          <li>ოპერაციული ზედამხედველობა</li>
+          <li>მართვის გადაწყვეტები</li>
+          <li>ბექ-ოფისის კოორდინაცია</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="projects">
+    <div class="projects-head">
+      <h2>პროექტები</h2>
+      <p class="sub">ორგანიზაციები, რომლებსაც თალორიმმა გაუწია კონსულტაცია ან უშუალოდ მართა.</p>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="meta">
+          <span class="client">შპს „გედევანიშვილი და კო“</span>
+          <span class="year">2022</span>
+        </div>
+        <h3>ინტეგრირებული IT გარემო გარიგებების აღრიცხვისთვის</h3>
+        <p>უძრავი ქონების სააგენტოს საინფორმაციო ტექნოლოგიები გადავიყვანეთ Microsoft Office-ისა და ZOHO CRM-ის ინტეგრირებულ გადაწყვეტაზე — შეიქმნა ერთიანი გარემო, სადაც ყოველი გარიგება, მოლაპარაკება და შეხვედრა კლიენტთან აღრიცხულია და მიკვლევადია პირველი კონტაქტიდან გარიგების დახურვამდე.</p>
+        <span class="placeholder-note">Microsoft Office · ZOHO CRM · ინტეგრაცია</span>
+      </div>
+      <div class="project-card">
+        <div class="meta">
+          <span class="client">NCD — შპს „ნიუ სითი დეველოპმენტი“</span>
+          <span class="year">2023</span>
+        </div>
+        <h3>ქოლ-ცენტრი ლიკანისა და Wyndham Borjomi-ს ფილიალებისთვის</h3>
+        <p>უძრავი ქონების დეველოპერის ლიკანისა და Wyndham Borjomi-ს ფილიალებისთვის თალორიმმა შექმნა 3CX-ზე დაფუძნებული ქოლ-ცენტრი, რომელიც აერთიანებს სახაზო და მობილურ კავშირს, 3CX ინტეგრირდა ZOHO CRM-თან, ინვოისინგისა და სოციალური მედიის აპლიკაციებთან, ხოლო გუნდს გადაეცა მომხმარებლის სახელმძღვანელოები და განვითარების გეგმები.</p>
+        <span class="placeholder-note">3CX · ZOHO CRM · ქოლ-ცენტრი</span>
+      </div>
+      <div class="project-card">
+        <div class="meta">
+          <span class="client">შპს „K&amp;B Logistics“</span>
+          <span class="year">2025</span>
+        </div>
+        <h3>საერთაშორისო გადაზიდვების კოორდინაციის სტრუქტურა</h3>
+        <p>საქართველოში რეგისტრირებული ლოჯისტიკური კომპანიისთვის, რომელიც თბილისის საერთაშორისო აეროპორტის საბაჟოსთან მომიჯნავე ტერმინალებში საქმიანობს, თალორიმმა შეიმუშავა საერთაშორისო გადაზიდვებისა და სატრანსპორტო რესურსების კოორდინაციის ორგანიზაციული სტრუქტურა.</p>
+        <span class="placeholder-note">ლოჯისტიკა · ორგანიზაციული სტრუქტურა</span>
+      </div>
+      <div class="project-card">
+        <div class="meta">
+          <span class="client">შპს „Traffic Travel“</span>
+          <span class="year">2026</span>
+        </div>
+        <h3>ვებ-წარმომადგენლობა და CRM შემომყვანი ტურისტული სააგენტოსთვის</h3>
+        <p>საქართველოში რეგისტრირებული შემომყვანი ტურისტული სააგენტოსთვის თალორიმმა შეიმუშავა ვებ-წარმომადგენლობის გეგმა, შექმნა სააგენტოს ვებ-წარმომადგენლობა და უზრუნველყოფს მისი საბაზისო სისტემების მხარდაჭერას — ინდივიდუალური CRM გადაწყვეტის შემუშავებასთან ერთად.</p>
+        <span class="placeholder-note">ვებ-წარმომადგენლობა · CRM · მხარდაჭერა</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing">
+    <h2>განიხილავთ სტრუქტურირების კონსულტაციას ან გჭირდებათ საწარმოს მართვა?</h2>
+    <div class="cta-row">
+      <a href="/ka/contact" class="btn btn-primary">დაუკავშირდით თალორიმს</a>
+      <a href="/ka" class="btn btn-ghost">მიმოხილვაზე დაბრუნება</a>
+    </div>
+  </section>
+
+</div>
+
+

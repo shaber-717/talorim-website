@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Talorim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #14181F;
+    --ink-soft:   #4B5563;
+    --paper:      #F6F5F1;
+    --panel:      #FFFFFF;
+    --line:       #DAD7CE;
+    --accent:     #454B57;
+    --accent-ink: #FFFFFF;
+
+    --display: 'Newsreader', Georgia, serif;
+    --body:    'Inter', -apple-system, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+  }
+
+  #page-content,
+  article.web-page-content{
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- PAGE HERO ---------- */
+  .legal-hero{
+    padding:40px 0 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); }
+  .legal-hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(28px, 3.2vw, 38px);
+    line-height:1.15;
+    margin:0 0 14px;
+  }
+  .legal-hero .meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- LEGAL BODY ---------- */
+  .legal-body{
+    padding:48px 0 100px;
+  }
+  .legal-body section{
+    margin-bottom:40px;
+  }
+  .legal-body h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:20px;
+    margin:0 0 14px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .legal-body h2 .num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent);
+  }
+  .legal-body h3{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14.5px;
+    margin:20px 0 8px;
+  }
+  .legal-body p{
+    font-size:14px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .legal-body ul{
+    margin:0 0 14px;
+    padding-left:20px;
+  }
+  .legal-body li{
+    font-size:14px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .legal-body a{ color:var(--ink); }
+  .legal-body strong{ color:var(--ink); font-weight:600; }
+
+  .placeholder{
+    color:var(--accent);
+    font-family:var(--mono);
+    font-size:12.5px;
+  }
+
+  .toc{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:24px 28px;
+    margin-bottom:8px;
+  }
+  .toc h2{ font-size:15px; margin:0 0 12px; }
+  .toc ol{
+    margin:0;
+    padding-left:18px;
+    columns:2;
+    gap:24px;
+  }
+  .toc li{
+    font-size:13px;
+    margin-bottom:8px;
+    break-inside:avoid;
+  }
+  .toc a{
+    color:var(--ink-soft);
+    text-decoration:none;
+  }
+  .toc a:hover{ color:var(--accent); }
+
+  @media (max-width:600px){
+    .toc ol{ columns:1; }
+  }
+
+  .legal-body .lead{ font-size:15px; color:var(--ink); margin:0 0 28px; }
+  .legal-body section{ scroll-margin-top:90px; }
+  .tbl{ overflow-x:auto; margin:6px 0 18px; border:1px solid var(--line); background:var(--panel); }
+  .tbl table{ width:100%; border-collapse:collapse; font-size:13px; line-height:1.55; }
+  .tbl th{ text-align:left; font-weight:600; color:var(--ink); background:var(--paper); padding:10px 12px; border-bottom:1px solid var(--line); }
+  .tbl td{ padding:10px 12px; color:var(--ink-soft); border-top:1px solid var(--line); vertical-align:top; }
+  .tbl tr:first-child td{ border-top:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="legal-hero"><p class="eyebrow">Legal</p><h1>Privacy Policy</h1><p class="meta">Last updated: 25 November 2026.<br>Applies to: talorim.com, talorim.services, talorim.property, talorim.travel, talorim.rent and kavanor.com</p></section>
+<section class="legal-body">
+<p class="lead">This Privacy Policy explains how the companies listed in Section 1 ("we", "us", "our") collect, use, share and protect personal data when you visit or interact with the websites listed above (the "Websites"). It also explains how we use cookies and similar technologies, including Google Analytics 4 and the Meta Pixel, and, where enabled on a particular Website, Google Ads tags, Meta Conversions API and related matching features. Please read it together with the cookie banner and cookie settings shown on each Website.</p>
+<div class="toc"><h2>Contents</h2><ol><li><a href="#s1">Who we are and how to contact us</a></li><li><a href="#s2">Legal grounds</a></li><li><a href="#s3">Personal data we collect</a></li><li><a href="#s4">Why we use your data and on what legal basis</a></li><li><a href="#s5">Cookies, pixels and similar technologies</a></li><li><a href="#s6">Who we share your data with</a></li><li><a href="#s7">International transfers</a></li><li><a href="#s8">How long we keep your data</a></li><li><a href="#s9">How we protect your data</a></li><li><a href="#s10">Your rights</a></li><li><a href="#s11">Direct marketing</a></li><li><a href="#s12">Minors</a></li><li><a href="#s13">Third-party websites and social media</a></li><li><a href="#s14">Changes to this Policy</a></li><li><a href="#s15">Language</a></li></ol></div>
+<section id="s1"><h2><span class="num">01</span>Who we are and how to contact us</h2><p>Each Website is operated by the company shown below, which acts as the controller (in Georgian law, the "person responsible for data processing") for personal data collected through that Website. Where a request made on one Website is handled by another company in the group, that company also becomes a controller for the data it receives.</p><div class="tbl"><table><thead><tr><th>Website</th><th>Controller (name and identification code)</th><th>Contact e-mail</th></tr></thead><tbody><tr><td>talorim.com</td><td>Talorim LLC, 200266817</td><td><a href="mailto:corporate@talorim.com">corporate@talorim.com</a></td></tr><tr><td>talorim.services</td><td>Talorim Services LLC, 405465713</td><td><a href="mailto:corporate@talorim.services">corporate@talorim.services</a></td></tr><tr><td>talorim.property</td><td>Talorim Property LLC</td><td><a href="mailto:corporate@talorim.property">corporate@talorim.property</a></td></tr><tr><td>talorim.travel</td><td>Talorim Travel LLC, 405820312</td><td><a href="mailto:corporate@talorim.travel">corporate@talorim.travel</a></td></tr><tr><td>talorim.rent</td><td>Talorim Travel LLC, 405820312</td><td><a href="mailto:contact@talorim.rent">contact@talorim.rent</a></td></tr><tr><td>kavanor.com</td><td>Talorim Property LLC</td><td><a href="mailto:contact@kavanor.com">contact@kavanor.com</a></td></tr></tbody></table></div><p>Unless stated otherwise, the registered and correspondence address of each controller is 15 Alexander Kazbegi Avenue, Tbilisi 0160, Georgia. You may send any privacy question or request to the contact e-mail of the relevant Website, or by post to that address marked "Personal Data".</p></section>
+<section id="s2"><h2><span class="num">02</span>Legal grounds</h2><p>We process personal data in accordance with the Law of Georgia "On Personal Data Protection" of 14 June 2023 (the "Georgian Law") and other applicable legislation of Georgia. Where we offer goods or services to individuals in the European Union or the European Economic Area, or monitor their behaviour on the Websites (for example, through analytics and advertising technologies), Regulation (EU) 2016/679 of the European Parliament and of the Council, the General Data Protection Regulation ("GDPR"), and applicable national rules implementing the EU rules on cookies and similar technologies may also apply. Where more than one regime applies, we follow the requirements applicable to the relevant processing and apply the higher protective standard where those requirements differ.</p><p>We process personal data lawfully, fairly and transparently; only for specified and legitimate purposes; to the extent necessary for those purposes; accurately; for no longer than necessary; and with appropriate security.</p></section>
+<section id="s3"><h2><span class="num">03</span>Personal data we collect</h2><h3>3.1 Data you give us</h3><p>When you fill in a contact, enquiry, booking, viewing or subscription form, write to us by e-mail, phone, messenger or social media, or enter into a contract with us, we may collect:</p><ul><li>identification and contact data: name, surname, e-mail address, phone number, country of residence and, for business clients, company name and position;</li><li>the content of your message and your preferences, such as the service, property, rental or travel arrangement you are interested in, dates, budget and number of persons;</li><li>booking and contract data: data needed to make travel, accommodation or rental arrangements, including identity document details where a hotel, carrier, landlord or the law requires them;</li><li>payment-related data: invoice and transaction confirmation details. Card payments are processed by our payment service providers; we do not store full card numbers;</li><li>marketing preferences, such as your consent to receive newsletters.</li></ul><h3>3.2 Data collected automatically</h3><p>When you browse the Websites, we and our technology partners collect technical and usage data, subject to your cookie choices: IP address, browser and device type, operating system, language settings, referring website, pages viewed, time spent, clicks, form submission events (not the content of the forms), approximate location derived from the IP address, cookie and device identifiers, and advertising click identifiers (such as gclid and fbclid).</p><h3>3.3 Data from third parties</h3><p>We may receive data from social media platforms when you contact us through them, from booking and travel partners, from property owners and agents, and from public registers where this is necessary to perform a service or a legal obligation.</p><p>We do not intentionally collect special categories of personal data (such as data about health, religion or political opinions) through the Websites. Please do not send us such data unless we specifically ask for it for a defined purpose.</p></section>
+<section id="s4"><h2><span class="num">04</span>Why we use your data and on what legal basis</h2><div class="tbl"><table><thead><tr><th>Purpose</th><th>Main data used</th><th>Legal basis (Georgian Law and GDPR Art. 6(1))</th></tr></thead><tbody><tr><td>Answering your enquiries and preparing offers</td><td>Contact data, message content, preferences</td><td>Steps taken at your request before entering into a contract; our legitimate interest in responding to you</td></tr><tr><td>Providing our services, bookings, rentals and property transactions</td><td>Contact, booking and contract data, payment data</td><td>Performance of a contract</td></tr><tr><td>Accounting, tax and other legal obligations</td><td>Contract, invoice and payment data</td><td>Compliance with a legal obligation</td></tr><tr><td>Operating the Websites securely, preventing fraud and misuse</td><td>Technical data, strictly necessary cookies, server logs</td><td>Our legitimate interest in a secure and functioning Website</td></tr><tr><td>Website analytics (Google Analytics 4)</td><td>Usage data, cookie identifiers</td><td>Your consent</td></tr><tr><td>Advertising and conversion measurement (Meta Pixel; Meta Conversions API and Google Ads where enabled)</td><td>Usage data, cookie and click identifiers, hashed contact data where enabled</td><td>Your consent</td></tr><tr><td>Newsletters and direct marketing</td><td>Name, e-mail, phone, preferences</td><td>Your consent, which you may withdraw at any time</td></tr><tr><td>Establishing, exercising or defending legal claims</td><td>Relevant correspondence and contract data</td><td>Our legitimate interest; legal obligation</td></tr></tbody></table></div><p>Where we rely on legitimate interests, we assess their proportionality against your rights and freedoms. You may object to such processing at any time (see Section 10). Where we rely on consent, you may withdraw it at any time without affecting the lawfulness of processing before withdrawal.</p></section>
+<section id="s5"><h2><span class="num">05</span>Cookies, pixels and similar technologies</h2><h3>5.1 What they are</h3><p>Cookies are small text files placed on your device when you visit a website. Pixels and tags are small pieces of code that send information from your browser to us or to a technology provider when you load a page or take an action. We refer to all of them as "cookies".</p><h3>5.2 Your consent and choices</h3><p>When you first visit a Website, a cookie banner lets you accept all cookies, reject all non-essential cookies, or choose by category. Analytics and marketing cookies, including the Google and Meta tools described below, are not activated until you give consent. Rejecting is as easy as accepting, and you can change or withdraw your choice at any time through the "Cookie settings" link in the footer of every Website.</p><p>Where Google Consent Mode is enabled on a Website, it communicates your consent choices to Google tags. If you decline analytics or advertising storage, the relevant Google tags must not set or read those cookies. Depending on the configuration, Google may still receive limited cookieless pings containing the consent state and basic request or event information for aggregated and modelled measurement. The cookie banner and cookie settings for the relevant Website describe the active configuration.</p><p>You can also block or delete cookies through your browser settings. Blocking strictly necessary cookies may affect how the Websites work.</p><h3>5.3 Categories of cookies</h3><p>Strictly necessary cookies are needed for the Website to function, to keep it secure and to remember your cookie choices. They do not require consent.</p><p>Analytics cookies help us understand how visitors use the Websites so we can improve content and usability. They are used only with your consent.</p><p>Marketing cookies measure the effectiveness of our advertising, show you relevant advertisements on other platforms and build audiences for our campaigns. They are used only with your consent.</p><h3>5.4 Google Tag Manager and Google Analytics 4; Google Ads where enabled</h3><p>Google Tag Manager is a tool we use to manage the tags on the Websites. It does not itself set cookies for profiling, but it loads the other tags described here in line with your consent choices.</p><p>Google Analytics 4 measures how visitors find and use the Websites, for example which pages are viewed, how long visits last and which actions are completed. It uses pseudonymous identifiers and does not give us your name or e-mail address. Google states that Google Analytics 4 does not log or store IP addresses. The retention period for user-level data matches the setting of each Analytics property and is 14 months.</p><p>Where Google Ads conversion tracking or remarketing is enabled on a Website, the relevant tags can tell us when a visitor who clicked one of our Google advertisements completes an action and can support audience creation and advertising on Google services and partner sites. These advertising features are activated only with the consent required for that Website and region.</p><p>For the EU/EEA the provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland; elsewhere it is Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA. For Google Analytics, Google acts as our processor under its data processing terms. For advertising features, Google may also use the data for its own purposes as an independent controller. More information: "How Google uses information from sites or apps that use our services" at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a> and the Google Privacy Policy at <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a>. You can opt out of Google Analytics with the browser add-on at <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">tools.google.com/dlpage/gaoptout</a> and manage personalised advertising at <a href="https://myadcenter.google.com" rel="noopener" target="_blank">myadcenter.google.com</a>.</p><h3>5.5 Meta Pixel; Meta Conversions API and matching features where enabled</h3><p>We use the Meta Pixel, a piece of code placed on the Websites. Where separately configured, we may also send website events from our server to Meta through the Meta Conversions API; Meta may organise browser and server events within a dataset in Events Manager. Subject to your consent, we use these tools to measure the effectiveness of advertising on Meta services, build or exclude custom audiences, create similar audiences where available and optimise ad delivery.</p><p>With your consent, the following data may be sent to Meta: the page address and referrer, event information about actions you take (such as viewing a page, clicking a button or submitting a form, but not the free-text content you type), browser and device information, IP address, and Meta cookie or click identifiers such as _fbp, _fbc and fbclid where available. If Advanced Matching is enabled, specified contact details you provide, such as e-mail address or phone number, may be normalised and hashed using SHA-256 before transmission for matching. Hashing reduces direct readability but does not make the data anonymous. The feature must be disclosed in the relevant cookie settings before it is enabled.</p><p>For the EU/EEA the provider is Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland; elsewhere it is Meta Platforms, Inc., 1 Meta Way, Menlo Park, CA 94025, USA. For the collection and transmission of event data through Meta Business Tools, we and Meta act as joint controllers where Meta's Controller Addendum applies. After receiving the data, Meta generally processes it for its own purposes as an independent controller under its Privacy Policy at <a href="https://facebook.com/privacy/policy" rel="noopener" target="_blank">facebook.com/privacy/policy</a>. You can manage advertising preferences in Meta Accounts Center, including "Ad preferences" and "Your activity off Meta technologies", or contact us about the collection and transmission for which we are responsible.</p><h3>5.6 Cookies used on the Websites</h3><div class="tbl"><table><thead><tr><th>Cookie</th><th>Provider</th><th>Purpose</th><th>Category</th><th>Duration</th></tr></thead><tbody><tr><td>Consent-management cookie (name varies by Website)</td><td>Website</td><td>Stores your cookie choices</td><td>Strictly necessary</td><td>12 months</td></tr><tr><td>Session cookies</td><td>Website</td><td>Security, load balancing, form functions</td><td>Strictly necessary</td><td>Session</td></tr><tr><td>_ga</td><td>Google</td><td>Distinguishes unique visitors</td><td>Analytics</td><td>Up to 2 years</td></tr><tr><td>_ga_&lt;container-id&gt;</td><td>Google</td><td>Keeps the session state</td><td>Analytics</td><td>Up to 2 years</td></tr><tr><td>_gcl_au</td><td>Google</td><td>Ads conversion measurement</td><td>Marketing</td><td>Up to 90 days</td></tr><tr><td>_fbp</td><td>Meta</td><td>Identifies the browser for ad delivery and measurement</td><td>Marketing</td><td>Up to 90 days</td></tr><tr><td>_fbc</td><td>Meta</td><td>Stores the last Meta ad click identifier</td><td>Marketing</td><td>Up to 90 days</td></tr><tr><td>fr</td><td>Meta (facebook.com)</td><td>Ad delivery, measurement and remarketing</td><td>Marketing</td><td>Up to 90 days</td></tr></tbody></table></div><p>The list above describes cookies and identifiers commonly associated with the configured tools. The actual names, purposes and lifetimes can vary by Website, browser, configuration and provider changes. The cookie banner and cookie settings on each Website must show the current site-specific list and prevail if they are more specific.</p></section>
+<section id="s6"><h2><span class="num">06</span>Who we share your data with</h2><p>We share personal data only where necessary and with recipients bound by confidentiality and data protection obligations:</p><ul><li>other companies listed in Section 1, where your request concerns their services;</li><li>service providers acting on our instructions (processors), such as website hosting, IT, cloud, e-mail, customer relationship management and payment providers;</li><li>partners needed to deliver what you requested, such as hotels, carriers, tour operators, property owners, landlords, notaries and public registries;</li><li>Google and Meta, as described in Section 5, subject to your consent;</li><li>professional advisers, such as lawyers, auditors and accountants;</li><li>public authorities, courts and law enforcement bodies where required by law;</li><li>a buyer or successor in the event of a reorganisation, merger or sale of a business.</li></ul><p>We do not sell your personal data.</p></section>
+<section id="s7"><h2><span class="num">07</span>International transfers</h2><p>Some recipients, including Google and Meta, may process personal data outside Georgia, including in the European Union and the United States. Under the Georgian Law, we transfer personal data abroad only where the destination country is recognised as providing adequate protection, appropriate safeguards are in place (such as contractual data-protection clauses), or another legal ground under the Georgian Law applies. Where the GDPR applies, a transfer outside the EU/EEA relies on an applicable adequacy decision only if the recipient and transfer are covered by it; otherwise we use an appropriate transfer mechanism, such as the European Commission's Standard Contractual Clauses, together with supplementary measures where required. You may request information about the relevant safeguards by contacting us.</p><p>If you submit data to us directly from the EU/EEA, it is processed in Georgia, where it is protected by the Georgian Law and this Policy.</p></section>
+<section id="s8"><h2><span class="num">08</span>How long we keep your data</h2><p>We keep personal data only as long as necessary for the purposes described in this Policy:</p><ul><li>enquiries that do not lead to a contract: up to 24 months after our last contact;</li><li>contract, booking and accounting records: for the duration of the contract and afterwards for the period required by the tax, accounting and other legislation of Georgia, or for the limitation period for legal claims;</li><li>marketing data: until you withdraw your consent or unsubscribe, after which we keep only a record of your opt-out;</li><li>cookies and analytics data: for the periods shown in Section 5.6 and, for Google Analytics user-level data, 14 months; aggregated reports may be retained longer where they no longer identify an individual;</li><li>data relating to a legal claim: until the claim is finally resolved.</li></ul><p>When the retention period ends, we delete, destroy or anonymise the data.</p></section>
+<section id="s9"><h2><span class="num">09</span>How we protect your data</h2><p>We apply appropriate technical and organisational measures to protect personal data against unauthorised access, loss, alteration or disclosure. These include encrypted connections (HTTPS), access controls on a need-to-know basis, confidentiality obligations for staff and contractors, careful selection of service providers and regular review of our security practices. If a personal-data incident triggers a legal notification duty, we will notify the State Audit Office of Georgia in its personal-data-protection supervisory capacity and, where the GDPR applies, the competent EU/EEA supervisory authority, and we will inform affected individuals where required by law.</p></section>
+<section id="s10"><h2><span class="num">10</span>Your rights</h2><p>Under the Georgian Law and, where applicable, the GDPR, you have the right to:</p><ul><li>receive information about the processing of your personal data;</li><li>access your personal data and obtain a copy;</li><li>request correction, updating or completion of inaccurate or incomplete data;</li><li>request the cessation of processing, deletion or destruction of your data;</li><li>request the blocking (restriction) of processing;</li><li>receive data you provided to us in a structured, commonly used, machine-readable format and have it transmitted to another controller (data portability);</li><li>object to processing based on our legitimate interests, and object at any time to direct marketing;</li><li>withdraw your consent at any time, including your consent to analytics and marketing cookies;</li><li>not be subject to a decision based solely on automated processing, including profiling, that produces legal or similarly significant effects for you;</li><li>lodge a complaint with a supervisory authority or a court.</li></ul><p>To exercise your rights, contact the relevant Website by e-mail (Section 1). We may ask you to confirm your identity. We will respond free of charge, without undue delay and within the time limits set by the Georgian Law and, where applicable, within one month under the GDPR. Where the law allows an extension, we will inform you of it and the reasons. We may refuse or charge a reasonable fee for requests that are manifestly unfounded or excessive, as permitted by law.</p><p>You may lodge a complaint with the State Audit Office of Georgia in its personal-data-protection supervisory capacity through <a href="https://pdp.sao.ge" rel="noopener" target="_blank">pdp.sao.ge</a>. If you live or work in the EU/EEA, you may also complain to the data protection supervisory authority of your country of residence or place of work, or of the place of the alleged infringement. We would appreciate the chance to address your concern first, so please contact us before you complain.</p></section>
+<section id="s11"><h2><span class="num">11</span>Direct marketing</h2><p>We send newsletters and marketing messages by e-mail, SMS or messengers only with your prior consent. Every message contains a simple way to unsubscribe, and you can also withdraw your consent by writing to us. When you do so, we stop processing your data for direct marketing without delay and within the period set by the Georgian Law.</p></section>
+<section id="s12"><h2><span class="num">12</span>Minors</h2><p>The Websites are not directed at children under 16. We do not knowingly collect personal data from children under 16 without the consent of a parent or legal representative. If you believe a minor has provided us with personal data, please contact us and we will delete it.</p></section>
+<section id="s13"><h2><span class="num">13</span>Third-party websites and social media</h2><p>The Websites may contain links to other websites and to our pages on social networks such as Facebook and Instagram. These third parties process personal data under their own privacy policies, and we are not responsible for their practices. Please review their policies before you provide them with personal data.</p></section>
+<section id="s14"><h2><span class="num">14</span>Changes to this Policy</h2><p>We may update this Policy to reflect changes in our services, technologies or the law. The updated version will be published on the Websites with a new "Last updated" date. Where changes are significant, we will inform you through a notice on the Websites or, where appropriate, by e-mail, and we will ask for new consent where required.</p></section>
+<section id="s15"><h2><span class="num">15</span>Language</h2><p>This Policy is published in Georgian and English. In case of any discrepancy between the two versions, the Georgian version prevails.</p></section>
+</section>
+</div>
+</body>
+</html>
