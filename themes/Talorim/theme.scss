@@ -11,7 +11,8 @@ $font-family-sans-serif: "ROBOTO", "InterVariable", "Inter", -apple-system, Blin
 	"Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
 	"Droid Sans", "Helvetica Neue", sans-serif !important;
 }
-$primary: #2b2f33;$dark: #2b2f33;$body-text-color: #2b2f33;$enable-shadows: true;
+$primary: #2b2f33;$light: #2b2f33;$dark: #2b2f33;$body-text-color: #2b2f33;
+$body-color: $body-text-color;$enable-shadows: true;
 $enable-gradients: false;
 $enable-rounded: true;
 
@@ -24,6 +25,10 @@ $enable-rounded: true;
 
 
 
+
+.btn.btn-primary {
+	color: color-yiq($primary);
+}
 // Custom Theme
 /* =========================================
    TALORIM HEADER - ERPNext 20
@@ -665,6 +670,7 @@ body:has(.blog-container) {
 	
 	--primary: #{$primary};
 	--primary-color: #{$primary};
+	--btn-primary: #{$primary};
 	
 	--text-color: #{$body-text-color};
 	--text-light: #{$body-text-color};
